@@ -1,0 +1,17 @@
+{
+  "task": "t-23",
+  "count": 11,
+  "attempts": [
+    {"seq": 1, "phase": "RECON", "param": "q", "payload": "(baseline)", "method": "GET", "status": 200, "elapsedMs": 10, "length": 744, "verdict": "Baseline"},
+    {"seq": 2, "phase": "CONFIRM", "param": "q", "payload": "test'", "method": "GET", "status": 500, "elapsedMs": 30, "length": 994, "verdict": "Confirmed"},
+    {"seq": 3, "phase": "CONFIRM", "param": "q", "payload": "1", "method": "GET", "status": 200, "elapsedMs": 22, "length": 30, "verdict": "Control"},
+    {"seq": 4, "phase": "CONFIRM", "param": "q", "payload": "test'", "method": "GET", "status": 500, "elapsedMs": 18, "length": 994, "verdict": "Confirmed"},
+    {"seq": 5, "phase": "CONFIRM", "param": "q", "payload": "1", "method": "GET", "status": 200, "elapsedMs": 9, "length": 30, "verdict": "Control"},
+    {"seq": 6, "phase": "CONFIRM", "param": "q", "payload": "test'", "method": "GET", "status": 500, "elapsedMs": 15, "length": 994, "verdict": "Confirmed"},
+    {"seq": 7, "phase": "CONFIRM", "param": "q", "payload": "1", "method": "GET", "status": 200, "elapsedMs": 22, "length": 30, "verdict": "Control"},
+    {"seq": 8, "phase": "CONFIRM", "param": "q", "payload": "test'", "method": "GET", "status": 500, "elapsedMs": 23, "length": 994, "verdict": "Confirmed"},
+    {"seq": 9, "phase": "CONFIRM", "param": "q", "payload": "1", "method": "GET", "status": 200, "elapsedMs": 47, "length": 30, "verdict": "Control"},
+    {"seq": 10, "phase": "CONFIRM", "param": "q", "payload": "test'", "method": "GET", "status": 500, "elapsedMs": 24, "length": 994, "verdict": "Confirmed"},
+    {"seq": 11, "phase": "CONFIRM", "param": "q", "payload": "1", "method": "GET", "status": 200, "elapsedMs": 25, "length": 30, "verdict": "Control"}
+  ]
+}

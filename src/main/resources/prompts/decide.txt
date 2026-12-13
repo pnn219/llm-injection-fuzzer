@@ -1,0 +1,19 @@
+PHASE: Decide
+Decide what to do next for this task, given the latest oracle verdict and the
+remaining budget.
+
+Output ONE JSON object:
+{ "title": "<3-6 word step label>",
+  "decision": "continue|pivot|stop", "pivot_param": "<name|null>",
+  "confidence": <0..1>, "reason": "<short>" }
+
+"title" = a short human label of THIS step for the progress view (e.g. "Continue
+- not yet proven").
+
+Guide: continue/pivot = move to another parameter while budget remains (pivot
+names it); stop = finish. Confidence only orders priority; it never decides a
+vulnerability.
+
+Example:
+{ "decision": "pivot", "pivot_param": "category", "confidence": 0.6,
+  "reason": "id confirmed; test next parameter" }

@@ -1,0 +1,15 @@
+PHASE: Select
+Choose and prioritize which in-scope parameters to test for SQL injection, using
+the task context (targets, technique filter, DBMS hint) and any recalled memory.
+
+Output ONE JSON object:
+{ "title": "<3-6 word step label>",
+  "selected": [ { "param": "<name>", "priority": <0..1>, "reason": "<short>" } ] }
+
+Rules: only parameters in scope; higher priority = test first; short reasons.
+"title" = a short human label of THIS step for the progress view (e.g.
+"Prioritise auth params").
+
+Example:
+{ "selected": [ { "param": "id", "priority": 0.9, "reason": "numeric, reflected in query" },
+                { "param": "category", "priority": 0.4, "reason": "string filter" } ] }

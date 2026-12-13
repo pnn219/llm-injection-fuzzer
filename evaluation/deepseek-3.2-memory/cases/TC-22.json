@@ -1,0 +1,17 @@
+{
+  "task": "t-21",
+  "count": 11,
+  "attempts": [
+    {"seq": 1, "phase": "RECON", "param": "id", "payload": "(baseline)", "method": "POST", "status": 200, "elapsedMs": 2, "length": 4676, "verdict": "Baseline"},
+    {"seq": 2, "phase": "CONFIRM", "param": "id", "payload": "1'", "method": "POST", "status": 200, "elapsedMs": 3, "length": 161, "verdict": "Confirmed"},
+    {"seq": 3, "phase": "CONFIRM", "param": "id", "payload": "1", "method": "POST", "status": 200, "elapsedMs": 4, "length": 4617, "verdict": "Control"},
+    {"seq": 4, "phase": "CONFIRM", "param": "id", "payload": "1'", "method": "POST", "status": 200, "elapsedMs": 4, "length": 161, "verdict": "Confirmed"},
+    {"seq": 5, "phase": "CONFIRM", "param": "id", "payload": "1", "method": "POST", "status": 200, "elapsedMs": 2, "length": 4617, "verdict": "Control"},
+    {"seq": 6, "phase": "CONFIRM", "param": "id", "payload": "1'", "method": "POST", "status": 200, "elapsedMs": 2, "length": 161, "verdict": "Confirmed"},
+    {"seq": 7, "phase": "CONFIRM", "param": "id", "payload": "1", "method": "POST", "status": 200, "elapsedMs": 3, "length": 4617, "verdict": "Control"},
+    {"seq": 8, "phase": "CONFIRM", "param": "id", "payload": "1'", "method": "POST", "status": 200, "elapsedMs": 2, "length": 161, "verdict": "Confirmed"},
+    {"seq": 9, "phase": "CONFIRM", "param": "id", "payload": "1", "method": "POST", "status": 200, "elapsedMs": 1, "length": 4617, "verdict": "Control"},
+    {"seq": 10, "phase": "CONFIRM", "param": "id", "payload": "1'", "method": "POST", "status": 200, "elapsedMs": 2, "length": 161, "verdict": "Confirmed"},
+    {"seq": 11, "phase": "CONFIRM", "param": "id", "payload": "1", "method": "POST", "status": 200, "elapsedMs": 2, "length": 4617, "verdict": "Control"}
+  ]
+}

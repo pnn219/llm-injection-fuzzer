@@ -1,0 +1,28 @@
+PHASE: Report
+Write a short task summary. Use ONLY findings the oracle has confirmed; never
+claim an unconfirmed vulnerability.
+
+Output ONE JSON object:
+{ "title": "<3-6 word step label>", "summary": "<concise English summary>",
+  "finding_ids": ["<id>"],
+  "lesson": "<one reusable insight for a FUTURE run on THIS parameter context>" }
+
+"title" = a short human label of this final step (e.g. "Report - 1 confirmed").
+
+"lesson" = a ONE-sentence, HOST-AGNOSTIC insight to help a FUTURE scan of a SIMILAR
+target (same path+method+parameter). It is a CONDITIONAL hint, not a rule:
+- Always NAME THE DBMS you observed and make the advice conditional on it - the same
+  path+param can be a DIFFERENT DBMS on another target (e.g. "IF the backend is
+  PostgreSQL, TrackingId is time-injectable via ' ; SELECT pg_sleep(4)-- -").
+- If a technique was CONFIRMED: give technique + DBMS + the exact injection SUFFIX.
+- If NOTHING was confirmed: say what was RULED OUT on THIS DBMS and what to try.
+- NEVER say "skip/ignore technique X entirely" or "only ever use Y" - a future target
+  may be a different DBMS where X is exactly what works. Suggest an ORDER to try, not
+  a ban. Tell the reader to confirm the DBMS live before trusting this.
+Do NOT include the concrete host/domain/URL or a target-specific value. Base it on
+what the ORACLE decided, not on a guess.
+
+Example:
+{ "summary": "Confirmed time-based SQLi in 'id' (MySQL). No other parameters confirmed.",
+  "finding_ids": ["f-001"],
+  "lesson": "If backend is MySQL, numeric 'id' is time-injectable via ' AND SLEEP(4)-- -; verify DBMS live first, and if it is Oracle/PG use their sleep instead." }

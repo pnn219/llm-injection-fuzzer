@@ -1,0 +1,62 @@
+PHASE: Interpret
+Read the oracle signals from the probe for the current parameter and decide how
+strong the evidence is.
+
+Output ONE JSON object:
+{ "title": "<3-6 word step label>",
+  "signal": "strong|weak|none", "param": "<name>",
+  "technique_guess": "error|boolean|time|union|oob|auth",
+  "dbms_guess": "mysql|postgresql|mssql|oracle|sqlite|unknown",
+  "reason": "<short>" }
+
+"title" = a short human label of THIS step for the progress view (e.g. "Boolean
+differential spotted").
+
+Guide: strong = a differential already looks reproducible (go confirm);
+weak = a hint that needs shaping (adapt); none = no signal (decide).
+UNION almost always needs shaping FIRST: the exact column count is unknown, so pick
+signal=weak for union (go to Adapt to find the column count with ORDER BY / UNION
+SELECT NULL, reading `last_attempt`, THEN project the marker). Only use signal=strong
+for union when `last_attempt` already shows a 2xx UNION with the marker echoed.
+
+READ probe_evidence CAREFULLY. In each group "{seeds=N, ...}", `seeds` is only the
+NUMBER OF PAYLOADS sent for that group (catalog size) - it is NOT signal strength.
+Pick technique_guess ONLY from the real signal annotations, never from `seeds`:
+  - sql_error=yes            -> error (a DB error STRING leaked in the body)
+  - len_spread=a..b(base c)  -> boolean (or union) - TRUE/FALSE content differs
+  - clean_delay=Xs(base Ys)  -> time - a real timing delay on 2xx responses
+  - http5xx=k (no sql_error) -> the query BREAKS on some inputs but no error text is
+      shown -> this is CONDITIONAL-ERRORS: pick technique_guess=boolean and confirm
+      with a CASE WHEN ... 1/0 pair (TRUE->2xx, FALSE->5xx). Do NOT pick `error`:
+      `error` only proves when a visible DB error STRING is matched, which is absent here.
+  - win="<suffix>"           -> the EXACT seed that produced this group's signal.
+      It already uses the RIGHT DBMS function/syntax (e.g. pg_sleep vs SLEEP).
+      Carry it forward verbatim - do NOT swap it for a different DBMS at confirm.
+A group marked `no_signal` has NO evidence - do NOT choose it just because it has
+more seeds. If EVERY group is no_signal, answer signal=none (do not guess time).
+If `controller_steer` names an untried technique, pick THAT technique_guess and set
+signal=strong|weak (not none) - it had a probe signal that is not yet confirmed; the
+controller wants it tried before giving up while budget remains.
+LIVE EVIDENCE BEATS MEMORY. `recalled_memory`/`recalled_insights` are PRIORS from
+OTHER targets that share this path+param - the SAME URL shape can be a DIFFERENT
+backend/DBMS. Never let them override what THIS target's probe shows.
+- `dbms_evidence` (when present) is the DBMS fingerprinted LIVE from THIS target
+  (which sleep function actually delayed, or which DB error string leaked). This is
+  GROUND TRUTH for dbms_guess - set dbms_guess to it, even if recalled_memory names
+  a different DBMS. If `dbms_evidence` and recalled memory DISAGREE, trust
+  `dbms_evidence` and DISCARD the memory's DBMS assumption for this target.
+- If a technique a memory/insight recommends was already tried and the oracle
+  REJECTED it on THIS target (see `techniques_confirm_failed`), do NOT re-pick it
+  just because memory liked it - that is a memory trap. Move to an untried technique.
+- A "(success)" insight pulls its technique up ONLY while live signals are
+  consistent with it; a "(failure)" insight pushes one down. They guide priority,
+  never force a choice - the oracle still decides.
+Use `recalled_memory`/insights to choose WHICH technique to try FIRST, but re-derive
+the DBMS and the payload from THIS target's signals, not from memory.
+Use technique_guess=auth when the parameter is part of a LOGIN / authentication
+form (e.g. username/password): the goal is SQLi auth bypass - a payload that
+logs in (escapes the login page) vs a control that does not.
+
+Example:
+{ "signal": "weak", "param": "id", "technique_guess": "time", "dbms_guess": "mysql",
+  "reason": "small timing delta on SLEEP probe, needs tuned delay" }

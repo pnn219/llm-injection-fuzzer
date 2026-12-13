@@ -1,0 +1,11 @@
+SQLMAP BENCHMARK
+Run date: 2026-11-18. PortSwigger cases used a fresh, unique host per case.
+
+FALSE NEGATIVES
+- TC-02 (AUTH, PortSwigger login bypass): the login-bypass behavior is not detected by this standard sqlmap run.
+- TC-13 (ERROR, PortSwigger visible error-based): sqlmap flags the TrackingId cookie as a candidate, then rejects it during false-positive checking.
+- TC-16 and TC-17 (OOB, PortSwigger): no Collaborator or DNS delegation service was configured.
+- TC-18 (UNION, PortSwigger filter bypass via XML encoding): the XML-encoding filter bypass would require a tamper script, which was not used.
+- TC-23 (SECOND_ORDER, DVWA high): the single-URL run cannot observe the later second-order effect; it is scored FN consistently with the framework cases.
+
+All 20 negative cases were TN, including TC-34 and TC-38 (WAVSEP false positive tests 02 and 06).

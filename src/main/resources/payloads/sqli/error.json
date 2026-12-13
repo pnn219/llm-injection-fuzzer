@@ -1,0 +1,11 @@
+{
+  "technique": "error",
+  "schemaVersion": "sqli-seed-v1",
+  "note": "Syntax-breaking seeds that surface a DBMS error; judged by ErrorBasedOracle via SqlErrorSignatures. Ported from the old STRING_ERROR_PAYLOADS.",
+  "seeds": [
+    { "id": "err-string-quote", "context": "string", "dbms": "agnostic", "payload": "'", "note": "single quote" },
+    { "id": "err-string-dquote", "context": "string", "dbms": "agnostic", "payload": "\"", "note": "double quote" },
+    { "id": "err-string-quote-paren", "context": "string", "dbms": "agnostic", "payload": "')", "note": "quote + 1 closing paren (func('<v>'))" },
+    { "id": "err-string-quote-paren2", "context": "string", "dbms": "agnostic", "payload": "'))", "note": "quote + 2 closing parens (LIKE '%<v>%' inside ((...)))" }
+  ]
+}

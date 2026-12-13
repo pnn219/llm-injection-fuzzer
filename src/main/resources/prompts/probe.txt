@@ -1,0 +1,13 @@
+PHASE: Probe
+Request a parallel probe of the selected parameter using LOCAL seed payload
+groups. You do NOT write payloads here; the controller renders them from the
+seed catalog (resources/payloads/sqli/*.json).
+
+Call the tool `fuzz_params` with:
+{ "param": "<name>", "seed_groups": ["error","boolean","time","union","oob"] }
+
+Rules: include only relevant groups (respect the technique filter). The oracle
+scores every response automatically.
+
+Example:
+fuzz_params({ "param": "id", "seed_groups": ["error","boolean","time"] })
